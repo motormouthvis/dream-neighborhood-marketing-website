@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dream Neighborhood Data — Neighborhood data for your app or AI agent</title>
+    <title>Dream Neighborhood Data — Neighborhood intelligence for AI</title>
     <meta
       name="description"
-      content="Neighborhood data for your app or AI agent. Census, FEMA risk, housing, schools, amenities, crime, and city history. One API key for the REST API and MCP server. Start free."
+      content="Ask an AI assistant about a US neighborhood and get schools, crime, nearby places, and census. One key for MCP and the REST API. Fair housing compliant by default."
     />
     <link rel="canonical" href="https://dreamneighborhood.com/" />
-    <meta property="og:title" content="Dream Neighborhood Data — Neighborhood data for your app or AI agent" />
+    <meta property="og:title" content="Dream Neighborhood Data — Neighborhood intelligence for AI" />
     <meta
       property="og:description"
-      content="Census, FEMA risk, housing, schools, amenities, crime, and city history for US addresses. One key for the REST API and the remote MCP server. Start free."
+      content="Schools, crime, nearby places, census, housing, and FEMA risk for US addresses. Works with MCP-compatible tools like Claude and Cursor. Start free."
     />
     <meta property="og:url" content="https://dreamneighborhood.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dream Neighborhood Data" />
     <meta property="og:image" content="https://data.dreamneighborhood.com/static/images/favicons/android-chrome-512x512.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Dream Neighborhood Data — Neighborhood data for your app or AI agent" />
+    <meta name="twitter:title" content="Dream Neighborhood Data — Neighborhood intelligence for AI" />
     <meta
       name="twitter:description"
-      content="Census, FEMA risk, housing, schools, amenities, crime, and city history for US addresses. One key for the REST API and the MCP server."
+      content="Schools, crime, nearby places, census, housing, and FEMA risk for US addresses. One key for MCP and the REST API."
     />
     <link rel="icon" href="https://data.dreamneighborhood.com/static/images/favicons/favicon.svg" type="image/svg+xml" />
 
@@ -37,7 +37,8 @@
     <link rel="stylesheet" href="/nav.css" />
     <script defer src="/nav.js"></script>
   </head>
-  <body>
+  <body class="dn-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="nav">
       <div class="container nav__inner">
         <a class="nav__logo" href="/">
@@ -61,120 +62,93 @@
       </div>
     </header>
 
-    <section class="hero hero--data">
-      <div class="container hero__copy">
-        <span class="pill pill--solid">
-          <span class="pill__dot" aria-hidden="true"></span>
-          Dream Neighborhood Data
-        </span>
-        <h1 class="hero__title">Neighborhood data for your app or AI agent</h1>
-        <p class="hero__lead">
-          One API key works on both the REST API and the MCP server, with one monthly allowance.
-          Start free, and upgrade when you need more calls.
-        </p>
-        <p class="fair-line">
-          <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>
-        </p>
-        <ul class="hero__bullets">
-          <li>US addresses, coordinates, or ZIP</li>
-          <li>REST API and remote MCP</li>
-          <li>Claude, Cursor, and other MCP clients</li>
-        </ul>
-        <div class="hero__ctas">
-          <a class="btn btn--lime btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
-          <a class="btn btn--ghost btn--lg" href="https://data.dreamneighborhood.com/docs/">Read the docs</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="data" class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill pill--solid">
-            <span class="pill__dot" aria-hidden="true"></span>
-            The data
-          </span>
-          <h2 class="section-title">What’s included for a US location</h2>
-          <p class="section-lead">
-            Look up by address, coordinates, or ZIP at the census-tract level, with metro and national percentiles.
-          </p>
-        </div>
-
-        <div class="data-grid">
-          <article class="insight-card data-card">
-            <h3>Census</h3>
-            <p>American Community Survey profile for the census tract. Figures are ACS 5-year tract estimates.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>FEMA risk</h3>
-            <p>FEMA National Risk Index scores for the tract and county. A higher score means more relative risk.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>Housing market</h3>
-            <p>Housing market stats for the ZIP, county, state, and nation. Results include a Redfin credit when housing figures are present.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>Schools</h3>
-            <p>Schools near a point, with assessment, graduation, and safety results, plus the district. NCES school data.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>Nearby amenities</h3>
-            <p>Amenities around the location, included on the neighborhood profile.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>Crime</h3>
-            <p>Tract estimate, city record, and ZIP rollup, with attribution. Published crime statistics.</p>
-          </article>
-          <article class="insight-card data-card">
-            <h3>City history</h3>
-            <p>History for the city that contains the point, or the nearest city within 25 miles, with attribution.</p>
-          </article>
-        </div>
-        <p class="sources">
-          Sources include the US Census Bureau (ACS), FEMA National Risk Index, Redfin housing data, NCES school data, and published crime statistics, with attribution in results.
-        </p>
-      </div>
-    </section>
-
-    <section id="how" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill pill--solid">
-            <span class="pill__dot" aria-hidden="true"></span>
-            How it works
-          </span>
-          <h2 class="section-title">One API key for REST and MCP</h2>
-          <p class="section-lead">
-            The same key and the same monthly allowance cover the REST API and the remote MCP server.
-            It works in Claude, Cursor, and other MCP clients.
-          </p>
-        </div>
-
-        <div class="brokerage-steps how-steps">
-          <article class="brokerage-step">
-            <span class="brokerage-step__num">1</span>
-            <div>
-              <h3>Get a key</h3>
-              <p>Start on the free Developer plan. Sign in with an API key, or with OAuth (scope <code class="inline">neighborhood:read</code>).</p>
+    <main id="main">
+      <section class="dn-hero">
+        <div class="container dn-hero__grid">
+          <div>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Dream Neighborhood Data
+            </span>
+            <h1>Neighborhood intelligence for AI.</h1>
+            <p class="dn-lead">
+              Ask in plain English about a US neighborhood and get real answers: schools, crime, nearby places, and census.
+              Works with MCP-compatible tools like Claude and Cursor.
+            </p>
+            <div class="hero__ctas">
+              <a class="btn btn--lime btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
+              <a class="btn btn--ghost btn--lg" href="/pricing/">See pricing</a>
             </div>
-          </article>
-          <article class="brokerage-step">
-            <span class="brokerage-step__num">2</span>
-            <div>
-              <h3>Call the API</h3>
-              <p>REST base URL <code class="inline">https://data.dreamneighborhood.com/<wbr>api/v1/</code>. Public docs and an OpenAPI spec are included.</p>
+            <p class="fair-line" style="text-align: left; margin-left: 0;">
+              <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>
+            </p>
+          </div>
+          <figure class="chat chat--hero" aria-label="Example illustration of a question and answer">
+            <figcaption>Example illustration. Not a live lookup and not a product screenshot.</figcaption>
+            <div class="chat__bubble chat__bubble--you">
+              <span>You</span>
+              <p>What schools, crime sources, and nearby places are around this address?</p>
             </div>
-          </article>
-          <article class="brokerage-step">
-            <span class="brokerage-step__num">3</span>
-            <div>
-              <h3>Or connect MCP</h3>
-              <p>Point an MCP client at the remote server. 13 read-only tools look up, compare, search, and find similar neighborhoods.</p>
+            <div class="chat__bubble chat__bubble--ai">
+              <span>Assistant</span>
+              <p>
+                Example only. A real reply lists nearby schools with reading and math proficiency, graduation, and the district. Crime comes back as a tract estimate, a city record, and a ZIP rollup, each with its source. Nearby-place counts can include groceries, restaurants, and parks.
+              </p>
             </div>
-          </article>
+          </figure>
         </div>
+      </section>
 
-        <pre class="codeblock">{
+      <section class="strip" aria-label="Data types">
+        <div class="container strip__row">
+          <p>Data the API actually returns</p>
+          <ul>
+            <li>Census</li>
+            <li>Crime</li>
+            <li>Schools</li>
+            <li>Nearby places</li>
+            <li>Housing market</li>
+            <li>FEMA risk</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="mcp" class="dn-section">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              What is MCP?
+            </span>
+            <h2>The plug that lets an AI look things up.</h2>
+            <p>
+              MCP (Model Context Protocol) is the standard way AI assistants connect to live data. You connect Dream Neighborhood once. After that, the assistant can look up a neighborhood for you instead of guessing.
+            </p>
+          </div>
+
+          <ol class="steps" data-rise>
+            <li>
+              <span class="steps__num" aria-hidden="true">1</span>
+              <h3>Sign up and get a key</h3>
+              <p>The Developer plan is free. The same key works on MCP and the REST API, and both share one monthly allowance.</p>
+            </li>
+            <li>
+              <span class="steps__num" aria-hidden="true">2</span>
+              <h3>Add Dream Neighborhood</h3>
+              <p>Point an MCP-compatible tool such as Claude or Cursor at the remote server, or call the REST API from your own app.</p>
+            </li>
+            <li>
+              <span class="steps__num" aria-hidden="true">3</span>
+              <h3>Ask in plain English</h3>
+              <p>Questions about schools, crime, nearby places, census, housing, and FEMA risk go out as tool calls. You do not write those calls yourself.</p>
+            </li>
+          </ol>
+
+          <div class="split" data-rise>
+            <article class="panel">
+              <h3>For AI assistants</h3>
+              <p>Remote MCP server. Use an API key, or OAuth if the client supports it (scope <code class="inline">neighborhood:read</code>). Docs show this for Claude and Cursor.</p>
+              <pre class="codeblock">{
   "mcpServers": {
     "dream-neighborhood": {
       "url": "https://data.dreamneighborhood.com/mcp",
@@ -182,139 +156,200 @@
     }
   }
 }</pre>
-      </div>
-    </section>
+            </article>
+            <article class="panel">
+              <h3>For developers</h3>
+              <p>The REST API uses the same key and the same allowance. Base URL <code class="inline">https://data.dreamneighborhood.com/api/v1/</code>. Public docs include an OpenAPI spec.</p>
+              <p>Thirteen read-only tools look up one place, compare two to five addresses, search a metro, and find similar tracts. Each tool matches a REST route.</p>
+              <a class="btn btn--primary" href="https://data.dreamneighborhood.com/docs/">Read the docs</a>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <section id="prompts" class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill pill--solid">
-            <span class="pill__dot" aria-hidden="true"></span>
-            Example prompts
-          </span>
-          <h2 class="section-title">Ask about any US address</h2>
-          <p class="section-lead">
-            These prompts are written for the MCP tools. The
-            <a href="https://data.dreamneighborhood.com/docs/guides/mcp/">MCP guide</a>
-            lists every tool and argument.
-          </p>
+      <section id="uses" class="dn-section dn-section--mint">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Use cases
+            </span>
+            <h2>Ask a question. Get the fields back.</h2>
+            <p>Every sample below is an illustration of the shape of an answer. None of them is a live lookup, and none of them is a measured statistic.</p>
+          </div>
+          <div class="use-grid">
+            <article class="use-card" data-rise>
+              <p class="eyebrow">Realtors and brokerages</p>
+              <h3>Listing context and buyer Q&amp;A</h3>
+              <p>A Compliant key omits protected-class fields. Use it to talk about schools, crime, the housing market, and nearby places for a listing address.</p>
+              <div class="sample">
+                <p><strong>Example question.</strong> What can I tell a buyer about schools, crime, and nearby places here?</p>
+                <p><strong>Example answer.</strong> Nearby schools with reading and math proficiency, graduation, and the district. Crime as a tract estimate, a city record, and a ZIP rollup, with attribution. Counts of nearby groceries, restaurants, and parks. ZIP housing-market stats, with a Redfin credit.</p>
+              </div>
+            </article>
+            <article class="use-card" data-rise>
+              <p class="eyebrow">Home buyers and families</p>
+              <h3>Compare a few neighborhoods</h3>
+              <p>Compare two to five addresses on schools, crime, and nearby places, or ask for tracts that are similar inside the same metro.</p>
+              <div class="sample">
+                <p><strong>Example question.</strong> Compare these two addresses on schools, crime, and parks or groceries nearby.</p>
+                <p><strong>Example answer.</strong> A side-by-side of tract features, including school results within a few miles, violent and property crime estimates, and nearby-place counts. Similar tracts stay in the same metro unless you ask for a wider search.</p>
+              </div>
+            </article>
+            <article class="use-card" data-rise>
+              <p class="eyebrow">Proptech and app developers</p>
+              <h3>Add neighborhood data to your app</h3>
+              <p>Call the REST API with one key. The neighborhood route returns census, climate, housing, schools, amenities, and crime for one US location.</p>
+              <div class="sample">
+                <p><strong>Example question.</strong> Give my app a neighborhood profile for this address.</p>
+                <p><strong>Example answer.</strong> One JSON profile: ACS census for the tract, FEMA National Risk Index for the tract and county, Redfin housing stats for the ZIP, nearby schools, amenity counts and the nearest place of each type, and crime for the tract, place, and ZIP.</p>
+              </div>
+            </article>
+            <article class="use-card" data-rise>
+              <p class="eyebrow">AI agent builders</p>
+              <h3>Let the agent call the tools</h3>
+              <p>Connect the remote MCP server. The agent can look up, compare, search, and find similar neighborhoods with the same allowance as REST.</p>
+              <div class="sample">
+                <p><strong>Example question.</strong> Suggest the full address, then summarize schools and crime.</p>
+                <p><strong>Example answer.</strong> Address suggestions from local TIGER data, then a neighborhood summary. The agent chooses the tools. You still get attribution notes, including a Redfin credit when housing figures are present.</p>
+              </div>
+            </article>
+            <article class="use-card use-card--wide" data-rise>
+              <p class="eyebrow">Investors and researchers</p>
+              <h3>Full data mode, same price</h3>
+              <p>Full mode returns the fields Compliant strips: race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Creating that key requires the agreement “I will not use this data for housing decisions, steering, or screening.” You can hold one Compliant key and one Full key on the same plan. They share that plan’s calls.</p>
+              <div class="sample">
+                <p><strong>Example question.</strong> On a Full key, which extra census fields come back for this tract?</p>
+                <p><strong>Example answer.</strong> The protected-class fields above, including inside metro and national percentiles. Income, education, housing, population, climate, amenities, crime, and schools are in both modes. Full mode does not change the agreement not to use the data for housing decisions, steering, or screening.</p>
+              </div>
+            </article>
+          </div>
         </div>
+      </section>
 
-        <div class="prompts">
-          <figure class="prompt">
-            <blockquote>Give me a neighborhood overview for 1600 Pennsylvania Avenue NW, Washington, DC: census, housing, and schools only.</blockquote>
-            <figcaption>get_neighborhood (sections)</figcaption>
-          </figure>
-          <figure class="prompt">
-            <blockquote>Compare these three addresses on income, home prices, crime, and FEMA National Risk Index scores: [address A], [address B], [address C].</blockquote>
-            <figcaption>compare_neighborhoods</figcaption>
-          </figure>
-          <figure class="prompt">
-            <blockquote>What are the crime rates near [address]? Show the tract estimate, the city record, and the ZIP rollup, with attribution.</blockquote>
-            <figcaption>get_crime</figcaption>
-          </figure>
-          <figure class="prompt">
-            <blockquote>I typed '123 Main St, Stuart' — suggest the full address, then give me the neighborhood overview.</blockquote>
-            <figcaption>suggest_addresses, get_neighborhood</figcaption>
-          </figure>
+      <section id="benefits" class="dn-section">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Why one connection
+            </span>
+            <h2>Stop stitching the sources yourself.</h2>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit" data-rise>
+              <h3>One connection, many sources</h3>
+              <p>Census, FEMA National Risk Index, Redfin housing stats, NCES school data, nearby places, and published crime statistics come back from one key. You do not collect those feeds yourself.</p>
+            </article>
+            <article class="benefit" data-rise>
+              <h3>US addresses</h3>
+              <p>Look up a street address or coordinates. A point with no loaded geography returns 404, so the API tells you when it has nothing to say. Similar search can rank tracts in the feature table, including a nationwide option on those loaded tracts.</p>
+            </article>
+            <article class="benefit" data-rise>
+              <h3>Fair housing by default</h3>
+              <p>
+                <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>.
+                Compliant strips protected-class fields on the server. Full is the same price after you accept the agreement. This is not a legal certification.
+              </p>
+            </article>
+            <article class="benefit" data-rise>
+              <h3>Simple monthly pricing</h3>
+              <p>Developer is free (1,000 calls). Then $49, $199, $599, and $1,500 a month. REST and MCP share the allowance. Cancel anytime; cancellation takes effect at the end of the billing period.</p>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="fair-housing" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill pill--solid">
-            <span class="pill__dot" aria-hidden="true"></span>
-            Fair housing
-          </span>
-          <h2 class="section-title">Fair housing compliant by default, full data available</h2>
-          <p class="section-lead">
-            Each API key has a mode. Compliant is the default. Full data is the same price, on the same plan.
-          </p>
+      <section id="pricing" class="dn-section dn-section--mint">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Pricing
+            </span>
+            <h2>Start free. Upgrade when you need more calls.</h2>
+            <p>Launch codes <code class="inline">LAUNCH25</code> and <code class="inline">LAUNCH50</code> take 25% or 50% off any paid plan for the first 12 months. Enter the code at checkout.</p>
+          </div>
+          <div class="summary-plans" data-rise>
+            <a class="summary-plan" href="/pricing/">
+              <strong>Developer</strong>
+              <span class="price">$0</span>
+              <span class="calls">1,000 calls / month</span>
+              <span class="who">Trying the API and MCP tools</span>
+            </a>
+            <a class="summary-plan" href="/pricing/">
+              <strong>Starter</strong>
+              <span class="price">$49/mo</span>
+              <span class="calls">10,000 calls / month</span>
+              <span class="who">Side projects and early products</span>
+            </a>
+            <a class="summary-plan summary-plan--recommended" href="/pricing/">
+              <strong>Pro</strong>
+              <span class="price">$199/mo</span>
+              <span class="calls">50,000 calls / month</span>
+              <span class="who">Production apps and agents</span>
+            </a>
+            <a class="summary-plan" href="/pricing/">
+              <strong>Business</strong>
+              <span class="price">$599/mo</span>
+              <span class="calls">250,000 calls / month</span>
+              <span class="who">High-volume products</span>
+            </a>
+            <a class="summary-plan" href="/pricing/">
+              <strong>Enterprise</strong>
+              <span class="price">$1,500/mo</span>
+              <span class="calls">250,000+ calls / month</span>
+              <span class="who">Large volume and integration help</span>
+            </a>
+          </div>
+          <div class="hero__ctas" style="justify-content: center; margin-top: 28px;">
+            <a class="btn btn--lime btn--lg" href="/pricing/">See pricing</a>
+            <a class="btn btn--primary btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
+          </div>
         </div>
-        <div class="prompts">
-          <article class="prompt">
-            <h3>Compliant</h3>
-            <p>
-              The default. The server strips protected-class fields: race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Income, education, housing, population, climate, amenities, crime, and schools stay.
-            </p>
-          </article>
-          <article class="prompt">
-            <h3>Full</h3>
-            <p>
-              Includes those fields. Creating a Full key requires a checked agreement: “I will not use this data for housing decisions, steering, or screening.” REST and MCP follow the key’s mode. A query parameter cannot switch it.
-            </p>
-          </article>
-        </div>
-        <p class="pricing-note">
-          You can create one Compliant key and one Full key on the same plan. They share that plan’s monthly allowance.
-          OAuth sign-ins, including Claude, start Compliant.
-          <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Read the fair housing guide</a>.
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <section id="pricing" class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill pill--solid">
-            <span class="pill__dot" aria-hidden="true"></span>
-            Pricing
-          </span>
-          <h2 class="section-title">Start free. Upgrade when you need more calls.</h2>
-          <p class="section-lead">
-            One monthly allowance covers REST and MCP. Prices in US dollars, billed monthly.
-          </p>
+      <section id="faq" class="dn-section">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <h2>Questions</h2>
+          </div>
+          <div class="faq" data-rise>
+            <details class="faq__item">
+              <summary>What is MCP?</summary>
+              <div>MCP (Model Context Protocol) is the standard way an AI assistant plugs into live data. Dream Neighborhood’s remote server is at <code class="inline">https://data.dreamneighborhood.com/mcp</code>. Connect it once, then ask questions in plain English. The same facts are on the REST API if you are building an app.</div>
+            </details>
+            <details class="faq__item">
+              <summary>Do I need to code?</summary>
+              <div>Not to ask questions in an MCP client. You add the server URL and an API key, or use OAuth when the client supports it. Building your own product means calling the REST API. The docs include an OpenAPI spec.</div>
+            </details>
+            <details class="faq__item">
+              <summary>Which AI tools work?</summary>
+              <div>It works with MCP-compatible tools that can connect to a remote server. The docs show Claude and Cursor. Other remote-MCP clients can use the same URL. An API key is the direct path. OAuth (scope <code class="inline">neighborhood:read</code>) is for clients that discover protected-resource metadata.</div>
+            </details>
+            <details class="faq__item">
+              <summary>What is fair housing mode?</summary>
+              <div>Every key is Compliant unless you choose Full. Compliant strips race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Full returns those fields after you check “I will not use this data for housing decisions, steering, or screening.” Both modes cost the same. See the <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">fair housing guide</a>. This is not a legal certification.</div>
+            </details>
+            <details class="faq__item">
+              <summary>Can I have both modes?</summary>
+              <div>Yes. You can create one Compliant key and one Full key on the same plan. They share that plan’s monthly allowance. A query parameter cannot switch a key’s mode.</div>
+            </details>
+          </div>
         </div>
+      </section>
 
-        <div class="promo">
-          Launch offer: use <code>LAUNCH25</code> for 25% off or <code>LAUNCH50</code> for 50% off any paid plan for your first 12 months. After that, you pay the regular price. Enter the code at checkout.
+      <section class="dn-close">
+        <div class="container" data-rise>
+          <h2>Ask about a neighborhood. Get the data behind the answer.</h2>
+          <p>Fair housing compliant by default, full data available. Start on the free Developer plan.</p>
+          <div class="hero__ctas" style="justify-content: center;">
+            <a class="btn btn--lime btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
+            <a class="btn btn--ghost btn--lg" href="/pricing/" style="background: #fff;">See pricing</a>
+          </div>
         </div>
-
-        <div class="summary-plans">
-          <a class="summary-plan" href="/pricing/">
-            <strong>Developer</strong>
-            <span class="price">$0</span>
-            <span class="calls">1,000 calls / month</span>
-            <span class="who">Trying the API and MCP tools</span>
-          </a>
-          <a class="summary-plan" href="/pricing/">
-            <strong>Starter</strong>
-            <span class="price">$49/mo</span>
-            <span class="calls">10,000 calls / month</span>
-            <span class="who">Side projects and early products</span>
-          </a>
-          <a class="summary-plan summary-plan--recommended" href="/pricing/">
-            <strong>Pro</strong>
-            <span class="price">$199/mo</span>
-            <span class="calls">50,000 calls / month</span>
-            <span class="who">Production apps and agents</span>
-          </a>
-          <a class="summary-plan" href="/pricing/">
-            <strong>Business</strong>
-            <span class="price">$599/mo</span>
-            <span class="calls">250,000 calls / month</span>
-            <span class="who">High-volume products</span>
-          </a>
-          <a class="summary-plan" href="/pricing/">
-            <strong>Enterprise</strong>
-            <span class="price">$1,500/mo</span>
-            <span class="calls">250,000+ calls / month</span>
-            <span class="who">Large volume and integration help</span>
-          </a>
-        </div>
-
-        <div class="hero__ctas" style="justify-content: center; margin-top: 28px;">
-          <a class="btn btn--lime btn--lg" href="/pricing/">See pricing</a>
-          <a class="btn btn--primary btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
-        </div>
-        <p class="pricing-note">
-          Do not use the data for housing decisions, steering, or screening. It is not consumer credit, insurance, employment, or tenant-screening advice.
-          See the <a href="https://data.dreamneighborhood.com/terms/">Terms</a>.
-        </p>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer class="footer footer--simple">
       <div class="footer__legal">
@@ -330,5 +365,22 @@
         </div>
       </div>
     </footer>
+    <script>
+      (function () {
+        var nodes = document.querySelectorAll("[data-rise]");
+        if (!nodes.length) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) return;
+        nodes.forEach(function (el) { el.classList.add("will-rise"); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        nodes.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>
