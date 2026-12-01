@@ -4698,7 +4698,8 @@ a.ext::after {
   overflow-wrap: anywhere;
 }
 
-#developers {
+#developers,
+#brokerages {
   scroll-margin-top: 88px;
 }
 
