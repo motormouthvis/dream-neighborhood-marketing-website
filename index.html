@@ -84,11 +84,11 @@
             <figcaption>Real answer from Dream Neighborhood data, December 1, 2026.</figcaption>
             <div class="chat__bubble chat__bubble--you">
               <span>You</span>
-              <p>We’re looking at 1500 SW Bayshore Blvd in Port St. Lucie. How are the schools, and what’s nearby?</p>
+              <p>We’re looking at 10494 SW Red Maple Way in Port St. Lucie. How are the schools, and what’s nearby?</p>
             </div>
             <div class="chat__bubble chat__bubble--ai">
               <span>Assistant</span>
-              <p>Bayshore Elementary is 0.38 miles away, with 47% of students proficient in reading and 44% in math in the results on file. St. Lucie West K-8 is 0.68 miles away, at 55% reading and 49% math. The house is in the St. Lucie County School District. The tract’s violent-crime estimate is 1.34 per 1,000 people, an ACS-weighted share of Port St. Lucie’s FBI city figures, not a count of incidents on the block. Bayshore Corner Store is the closest grocery, 0.39 miles away, and YMCA Bayshore is the closest park, at 0.46 miles. Median household income in the tract is $71,032.</p>
+              <p>Publix is the closest grocery, 0.26 miles away, and O.L. Peacock, Sr. Park is the closest park, at 1.23 miles. Palm Pointe Educational Research School is 2.23 miles away, with 71% of students proficient in reading and 73% in math in the results on file. The house is in the St. Lucie County School District. The tract’s violent-crime estimate is 0.98 per 1,000 people, an ACS-weighted share of Port St. Lucie’s FBI city figures, not a count of incidents on the block. Median household income in the tract is $89,849.</p>
             </div>
           </figure>
         </div>
@@ -179,7 +179,7 @@
           <div class="dn-head">
             <p class="pill">Why neighborhood data matters</p>
             <h2>Buying a house is buying a neighborhood.</h2>
-            <p>Schools, safety, and what’s nearby decide where a family lives, and they move what the house is worth. Parents ask those questions first. An assistant answering from old web pages will guess. This looks the address up.</p>
+            <p>Schools, safety, and what’s nearby decide where a family lives. The answer is for that address, not a metro average.</p>
           </div>
           <div class="benefit-grid">
             <article class="benefit">
@@ -187,51 +187,8 @@
               <p>The school down the street, the park, the grocery, and what the block is actually like. The questions parents ask before they fall in love with a kitchen.</p>
             </article>
             <article class="benefit">
-              <h3>For realtors</h3>
-              <p>Answer on the listing, so the buyer stays with you. <a href="#brokerages">Why a brokerage buys this.</a></p>
-            </article>
-            <article class="benefit">
-              <h3>For home-search apps</h3>
-              <p>The same record on every address: schools, crime, nearby places, and census. One connector, or one API call.</p>
-            </article>
-            <article class="benefit">
               <h3>Why a connector</h3>
-              <p>A model is trained on old, general text, so it invents the school or the crime for one house. A connector pulls the live record when you ask. MCP is the open standard that makes that plug-in possible.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="dn-section" id="benefits" style="background: #fff;">
-        <div class="container">
-          <div class="dn-head">
-            <p class="pill">Why teams use it</p>
-            <h2>One connector. The neighborhood questions buyers actually ask.</h2>
-          </div>
-          <div class="benefit-grid">
-            <article class="benefit">
-              <h3>No website to build</h3>
-              <p>Ask in the assistant you already use. The answer shows up in that chat. Nothing to design or install on a website.</p>
-            </article>
-            <article class="benefit">
-              <h3>Per address, not a metro average</h3>
-              <p>Schools, crime, nearby places, census, Redfin housing stats, FEMA National Risk Index, and a short city history, for the address you name.</p>
-            </article>
-            <article class="benefit">
-              <h3>Fair housing, by default</h3>
-              <p>A new key is Compliant and leaves protected-class fields out. Full data is the same price, after a written agreement.</p>
-            </article>
-            <article class="benefit">
-              <h3>Agents, apps, and developers</h3>
-              <p>The same key works for the connector and the REST API. Realtors ask in chat. Apps call the API. Developers do either.</p>
-            </article>
-            <article class="benefit">
-              <h3>Free to start</h3>
-              <p>The Developer plan is $0 and includes 1,000 calls a month. Upgrade when the volume grows.</p>
-            </article>
-            <article class="benefit">
-              <h3>One place for the record</h3>
-              <p>Census, NCES schools, published crime, nearby places, Redfin, and FEMA risk. Each crime and housing figure names its source.</p>
+              <p>A model invents the school or the crime for one house because it was trained on old, general text. The connector looks that address up when you ask.</p>
             </article>
           </div>
         </div>
@@ -315,7 +272,7 @@
               <h3>REST</h3>
               <pre class="codeblock"><code>curl -G \
   -H "Authorization: Api-Key YOUR_KEY" \
-  --data-urlencode "address=1500 SW Bayshore Blvd, Port St. Lucie, FL 34983" \
+  --data-urlencode "address=10494 SW Red Maple Way, Port St. Lucie, FL 34987" \
   "https://data.dreamneighborhood.com/api/v1/neighborhood/"</code></pre>
             </article>
           </div>
@@ -352,7 +309,7 @@
             </article>
             <article class="compare__row">
               <h3>Walk Score</h3>
-              <p>A free plan shows Walk Score, Transit Score, and Bike Score. Premium starts at $115 a month. Enterprise is sales-quote pricing. Scores only. Dream Neighborhood does not include Walk Score. <a class="ext" href="https://www.walkscore.com/professional/pricing.php" target="_blank" rel="noopener">Pricing<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+              <p>A free plan shows Walk Score, Transit Score, and Bike Score. Premium starts at $115 a month. Enterprise is sales-quote pricing. Scores only. <a class="ext" href="https://www.walkscore.com/professional/pricing.php" target="_blank" rel="noopener">Pricing<span class="sr-only"> (opens in a new tab)</span></a>.</p>
             </article>
             <article class="compare__row">
               <h3>ATTOM</h3>
