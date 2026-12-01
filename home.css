@@ -554,15 +554,26 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+.home code {
+  overflow-wrap: anywhere;
+}
+
 .home pre {
   margin: 12px 0 0;
   padding: 16px;
+  max-width: 100%;
+  min-width: 0;
   overflow: auto;
   background: var(--navy);
   color: #f6f3ee;
   border-radius: 14px;
   font-size: 13px;
   line-height: 1.5;
+}
+
+.home pre code {
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 .vendor {
