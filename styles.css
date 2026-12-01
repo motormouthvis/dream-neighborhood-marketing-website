@@ -4525,10 +4525,48 @@ a.ext::after {
 
 .dn-lead {
   margin: 0 0 24px;
-  max-width: 620px;
-  font-size: 20px;
+  max-width: 760px;
+  font-size: 22px;
   line-height: 1.5;
   color: var(--ink-500);
+}
+
+.dn-section--copy {
+  padding: 72px 0;
+}
+
+.dn-block {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dn-block h2 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.dn-block p {
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.chat--example {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.btn--wrap {
+  max-width: min(36rem, 100%);
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .dn-section {
