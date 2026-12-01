@@ -4485,6 +4485,9 @@ a.ext::after {
 
 .dn-hero {
   padding: 72px 0 36px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.92)),
+    url("/assets/img/hero_background.svg") left -80px / 640px auto no-repeat;
 }
 
 .dn-hero__grid {

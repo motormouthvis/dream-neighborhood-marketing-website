@@ -6,13 +6,13 @@
     <title>Dream Neighborhood Data — Ask about the house</title>
     <meta
       name="description"
-      content="Add Dream Neighborhood to Claude or Cursor and ask about schools, crime, nearby places, and census for a US address. No website to build. Start free."
+      content="Ask about a house and get the neighborhood: schools, safety, and what's nearby. Works with ChatGPT, Claude, Grok, and Gemini. Start free."
     />
     <link rel="canonical" href="https://dreamneighborhood.com/" />
     <meta property="og:title" content="Dream Neighborhood Data — Ask about the house" />
     <meta
       property="og:description"
-      content="Live neighborhood data inside the AI assistant you already use. Schools, crime, nearby places, and census. Fair housing compliant by default. Start free."
+      content="Buying a house is buying a neighborhood. Ask in ChatGPT, Claude, Grok, or Gemini and get schools, safety, and nearby places for that address. Start free."
     />
     <meta property="og:url" content="https://dreamneighborhood.com/" />
     <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="Dream Neighborhood Data — Ask about the house" />
     <meta
       name="twitter:description"
-      content="Add Dream Neighborhood to Claude or Cursor. Ask about schools, crime, nearby places, and census. Start free."
+      content="Ask about a house and get the neighborhood. Works with ChatGPT, Claude, Grok, and Gemini. Start free."
     />
     <link rel="icon" href="https://data.dreamneighborhood.com/static/images/favicons/favicon.svg" type="image/svg+xml" />
 
@@ -69,7 +69,7 @@
           <div>
             <h1>Ask about the house. Get the neighborhood.</h1>
             <p class="dn-lead">
-              Add Dream Neighborhood to Claude or Cursor and ask the question a buyer actually asks. Schools, crime, the closest grocery, census. Live data, in the chat you already use. No website to build.
+              Works with assistants that support connectors, including ChatGPT, Claude, Grok, and Gemini. Ask about a house in the chat you already use. Schools, safety, the closest park. No website to build.
             </p>
             <div class="hero__ctas">
               <a class="btn btn--lime btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
@@ -81,14 +81,14 @@
           </div>
 
           <figure class="chat">
-            <figcaption>Illustrative example. Not a live lookup.</figcaption>
+            <figcaption>Real answer from Dream Neighborhood data, December 1, 2026.</figcaption>
             <div class="chat__bubble chat__bubble--you">
               <span>You</span>
               <p>We’re looking at 1500 SW Bayshore Blvd in Port St. Lucie. How are the schools, and what’s nearby?</p>
             </div>
             <div class="chat__bubble chat__bubble--ai">
               <span>Assistant</span>
-              <p>The school district for that house, and the nearest public schools, each with reading and math proficiency. Crime as a tract estimate and as the city record, each one with its source. The closest grocery and the closest park, by name and distance. Median household income for the tract.</p>
+              <p>Bayshore Elementary is 0.38 miles away, with 47% of students proficient in reading and 44% in math in the results on file. St. Lucie West K-8 is 0.68 miles away, at 55% reading and 49% math. The house is in the St. Lucie County School District. The tract’s violent-crime estimate is 1.34 per 1,000 people, an ACS-weighted share of Port St. Lucie’s FBI city figures, not a count of incidents on the block. Bayshore Corner Store is the closest grocery, 0.39 miles away, and YMCA Bayshore is the closest park, at 0.46 miles. Median household income in the tract is $71,032.</p>
             </div>
           </figure>
         </div>
@@ -108,24 +108,31 @@
         </div>
       </div>
 
-      <section class="dn-section" id="why">
+      <section class="dn-section" id="why-neighborhood">
         <div class="container">
           <div class="dn-head">
-            <p class="pill">Why a connector</p>
-            <h2>Your assistant is guessing. Give it the record.</h2>
-            <p>A model is trained on old, general web text. Ask about one house and it invents the school, the crime on that tract, what’s nearby, or the census for that block. A connector looks it up when you ask.</p>
+            <p class="pill">Why neighborhood data matters</p>
+            <h2>Buying a house is buying a neighborhood.</h2>
+            <p>Schools, safety, and what’s nearby decide where a family lives, and they move what the house is worth. Parents ask those questions first. An assistant answering from old web pages will guess. This looks the address up.</p>
           </div>
-          <div class="split split--even">
-            <article class="panel">
-              <h3>Without a connector</h3>
-              <p>The model answers from memory. It cannot look up this address, and it will not tell you the record is out of date.</p>
+          <div class="benefit-grid">
+            <article class="benefit">
+              <h3>For families</h3>
+              <p>The school down the street, the park, the grocery, and what the block is actually like. The questions parents ask before they fall in love with a kitchen.</p>
             </article>
-            <article class="panel">
-              <h3>With Dream Neighborhood</h3>
-              <p>When you ask, the assistant calls the connector and answers from the live record for that point.</p>
+            <article class="benefit">
+              <h3>For realtors</h3>
+              <p>Answer on the listing, so the buyer stays with you instead of leaving for Zillow to look up the neighborhood.</p>
+            </article>
+            <article class="benefit">
+              <h3>For home-search apps</h3>
+              <p>The same record on every address: schools, crime, nearby places, and census. One connector, or one API call.</p>
+            </article>
+            <article class="benefit">
+              <h3>Why a connector</h3>
+              <p>A model is trained on old, general text, so it invents the school or the crime for one house. A connector pulls the live record when you ask. MCP is the open standard that makes that plug-in possible.</p>
             </article>
           </div>
-          <p class="dn-note">MCP is the open standard that lets an assistant plug into a live data source. Dream Neighborhood is that connector.</p>
         </div>
       </section>
 
@@ -138,7 +145,7 @@
           <div class="benefit-grid">
             <article class="benefit">
               <h3>No website to build</h3>
-              <p>Ask in Claude or Cursor, the assistants the docs show how to connect. The answer shows up in the chat you already have.</p>
+              <p>Ask in the assistant you already use. The answer shows up in that chat. Nothing to design or install on a website.</p>
             </article>
             <article class="benefit">
               <h3>Per address, not a metro average</h3>
@@ -174,7 +181,7 @@
             <li>
               <span class="steps__num">1</span>
               <h3>Add the connector</h3>
-              <p>Create a free key, then add Dream Neighborhood in Claude or Cursor. The <a href="#developers">setup</a> is a short config.</p>
+              <p>Create a free key, then add Dream Neighborhood in ChatGPT, Claude, Grok, or Gemini. The <a href="#developers">developer setup</a> is there when you want it.</p>
             </li>
             <li>
               <span class="steps__num">2</span>
@@ -207,7 +214,7 @@
             </article>
             <article class="use-card">
               <h3>AI agents</h3>
-              <p>An agent that already runs in Claude or Cursor looks the address up itself, then answers the client.</p>
+              <p>An agent that can add a remote connector looks the address up, then answers the client.</p>
             </article>
             <article class="use-card">
               <h3>Relocation</h3>
@@ -222,7 +229,7 @@
           <div class="dn-head">
             <p class="pill">Developers</p>
             <h2>The same key for the connector and the API.</h2>
-            <p>Paste the config into Claude or Cursor, or call the REST API from your app. The header is <code class="inline">Authorization: Api-Key YOUR_KEY</code>.</p>
+            <p>Cursor and other developer tools take the config below. Apps call the REST API. The header is <code class="inline">Authorization: Api-Key YOUR_KEY</code>.</p>
           </div>
           <div class="split split--even">
             <article class="panel">
@@ -242,7 +249,7 @@
               <h3>REST</h3>
               <pre class="codeblock"><code>curl -G \
   -H "Authorization: Api-Key YOUR_KEY" \
-  --data-urlencode "address=1600 Pennsylvania Avenue NW, Washington, DC" \
+  --data-urlencode "address=1500 SW Bayshore Blvd, Port St. Lucie, FL 34983" \
   "https://data.dreamneighborhood.com/api/v1/neighborhood/"</code></pre>
             </article>
           </div>
@@ -303,15 +310,15 @@
           <div class="faq">
             <details>
               <summary>What is MCP?</summary>
-              <div>MCP is the open standard that lets an assistant plug into a live data source. In Claude and Cursor that plug-in is called a connector. Dream Neighborhood is the connector for neighborhood data.</div>
+              <div>MCP is the open standard that lets an assistant plug into a live data source. In ChatGPT, Claude, Grok, and Gemini that plug-in is called a connector. Dream Neighborhood is the connector for neighborhood data.</div>
             </details>
             <details>
               <summary>Do I need to code?</summary>
-              <div>No, if you use Claude or Cursor. Add the connector, then ask in plain English. The REST API is there when you want the same data inside your own app.</div>
+              <div>No. Add the connector in the assistant you already use, then ask in plain English. The REST API is there when you want the same data inside an app.</div>
             </details>
             <details>
               <summary>Which assistants work?</summary>
-              <div>The docs show Claude and Cursor. Both use the remote server at <code class="inline">https://data.dreamneighborhood.com/mcp</code> with your API key. A client that can add a remote MCP server can use that same URL. OAuth, scope <code class="inline">neighborhood:read</code>, is for clients that discover protected-resource metadata.</div>
+              <div>ChatGPT, Claude, Grok, and Gemini can add a custom remote connector. ChatGPT does it on the web and signs in with OAuth. Gemini’s custom apps are for eligible personal accounts in the US. Microsoft 365 Copilot can use one after an admin registers it. Cursor and other developer tools use the API-key config in the Developers section. The server is <code class="inline">https://data.dreamneighborhood.com/mcp</code>. OAuth scope <code class="inline">neighborhood:read</code> is for clients that discover protected-resource metadata.</div>
             </details>
             <details>
               <summary>Is it fair housing safe?</summary>
