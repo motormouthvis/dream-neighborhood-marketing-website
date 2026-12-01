@@ -4737,6 +4737,22 @@ code.inline {
   color: #f4fbf8;
 }
 
+.chat__bubble--ai code.inline {
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+.panel .chat {
+  margin-top: 12px;
+  box-shadow: none;
+}
+
+.tool-note {
+  margin: 14px 0 0;
+  color: var(--ink-500);
+  font-size: 15px;
+}
+
 .dn-close {
   padding: 72px 0 88px;
   text-align: center;
