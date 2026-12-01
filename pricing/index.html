@@ -68,6 +68,9 @@
           <p class="hero__lead">
             One API key works on both the REST API and the MCP server, with one monthly allowance. Start free, and upgrade when you need more calls.
           </p>
+          <p class="fair-line">
+            <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>
+          </p>
           <div class="promo">
             Launch offer: use <code>LAUNCH25</code> for 25% off or <code>LAUNCH50</code> for 50% off any paid plan for your first 12 months. After that, you pay the regular price. Enter the code at checkout.
           </div>
@@ -171,6 +174,7 @@
               <div><b>Census</b> (American Community Survey), <b>FEMA National Risk Index</b>, housing market, schools, amenities, crime, and city history for US locations</div>
               <div><b>13 read-only MCP tools</b> for Claude, Cursor, and other MCP clients, including compare, search, and similar neighborhoods</div>
               <div><b>Public docs</b> and an OpenAPI spec, plus API key or OAuth sign-in (scope <code class="inline">neighborhood:read</code>)</div>
+              <div><b>Fair housing compliant by default.</b> Full data is the same price. You can create one Compliant key and one Full key on the same plan. They share one monthly allowance. <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing guide</a></div>
             </div>
           </section>
 
@@ -194,8 +198,15 @@
                 <div>A code accepted on an active subscription keeps its discount for 12 months. After that, the regular price applies. Codes may be withdrawn for new signups at any time.</div>
               </details>
               <details class="faq__item">
+                <summary>What is the difference between Compliant and Full?</summary>
+                <div>
+                  Compliant is the default. It omits race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Full includes those fields after you check the agreement, “I will not use this data for housing decisions, steering, or screening.” You can create one key of each mode on the same plan, at the same price, and they share that plan’s calls.
+                  See the <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">fair housing guide</a>.
+                </div>
+              </details>
+              <details class="faq__item">
                 <summary>Can I use the data for housing decisions about people?</summary>
-                <div>No. The data may not be used for steering, discrimination, or tenant, credit, insurance, or employment screening. See the <a href="https://data.dreamneighborhood.com/terms/">Terms</a>.</div>
+                <div>No. Do not use it for housing decisions, steering, or screening. It is not consumer credit, insurance, employment, or tenant-screening advice, and it is not a consumer report. See the <a href="https://data.dreamneighborhood.com/terms/">Terms</a>.</div>
               </details>
             </div>
           </section>

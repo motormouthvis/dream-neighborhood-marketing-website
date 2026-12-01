@@ -72,6 +72,9 @@
           One API key works on both the REST API and the MCP server, with one monthly allowance.
           Start free, and upgrade when you need more calls.
         </p>
+        <p class="fair-line">
+          <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>
+        </p>
         <ul class="hero__bullets">
           <li>US addresses, coordinates, or ZIP</li>
           <li>REST API and remote MCP</li>
@@ -203,7 +206,7 @@
             <figcaption>get_neighborhood (sections)</figcaption>
           </figure>
           <figure class="prompt">
-            <blockquote>Compare these three addresses on income, home prices, crime, and flood risk: [address A], [address B], [address C].</blockquote>
+            <blockquote>Compare these three addresses on income, home prices, crime, and FEMA National Risk Index scores: [address A], [address B], [address C].</blockquote>
             <figcaption>compare_neighborhoods</figcaption>
           </figure>
           <figure class="prompt">
@@ -218,7 +221,41 @@
       </div>
     </section>
 
-    <section id="pricing" class="section">
+    <section id="fair-housing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill--solid">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Fair housing
+          </span>
+          <h2 class="section-title">Fair housing compliant by default, full data available</h2>
+          <p class="section-lead">
+            Each API key has a mode. Compliant is the default. Full data is the same price, on the same plan.
+          </p>
+        </div>
+        <div class="prompts">
+          <article class="prompt">
+            <h3>Compliant</h3>
+            <p>
+              The default. The server strips protected-class fields: race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Income, education, housing, population, climate, amenities, crime, and schools stay.
+            </p>
+          </article>
+          <article class="prompt">
+            <h3>Full</h3>
+            <p>
+              Includes those fields. Creating a Full key requires a checked agreement: “I will not use this data for housing decisions, steering, or screening.” REST and MCP follow the key’s mode. A query parameter cannot switch it.
+            </p>
+          </article>
+        </div>
+        <p class="pricing-note">
+          You can create one Compliant key and one Full key on the same plan. They share that plan’s monthly allowance.
+          OAuth sign-ins, including Claude, start Compliant.
+          <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Read the fair housing guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section--alt">
       <div class="container">
         <div class="section-head">
           <span class="pill pill--solid">
@@ -273,7 +310,7 @@
           <a class="btn btn--primary btn--lg" href="https://data.dreamneighborhood.com/accounts/signup/">Start free</a>
         </div>
         <p class="pricing-note">
-          The data may not be used for steering, discrimination, or tenant, credit, insurance, or employment screening.
+          Do not use the data for housing decisions, steering, or screening. It is not consumer credit, insurance, employment, or tenant-screening advice.
           See the <a href="https://data.dreamneighborhood.com/terms/">Terms</a>.
         </p>
       </div>

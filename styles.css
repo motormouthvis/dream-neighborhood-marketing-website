@@ -2845,6 +2845,13 @@ a.calendly-gate.calendly-gate--locked {
   line-height: 1.6;
 }
 
+.pricing-note a {
+  color: var(--green-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .explorer-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -4048,6 +4055,29 @@ a.calendly-gate.calendly-gate--locked {
   margin-left: auto;
   margin-right: auto;
   color: var(--ink-500);
+}
+
+.fair-line {
+  margin: 8px auto 20px;
+  font-weight: 700;
+  color: var(--green-900);
+}
+
+.fair-line a {
+  color: var(--green-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prompt h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.prompt p {
+  margin: 0;
+  color: var(--ink-500);
+  font-weight: 500;
 }
 
 .hero--data .hero__bullets,
