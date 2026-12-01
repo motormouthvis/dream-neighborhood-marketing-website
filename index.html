@@ -53,7 +53,8 @@
         <nav class="nav__links" aria-label="Primary">
           <a href="/" class="nav__main" aria-current="page">Product</a>
           <a href="/pricing/" class="nav__main">Pricing</a>
-          <a href="https://data.dreamneighborhood.com/docs/" class="nav__main">Docs</a>
+          <a href="#developers" class="nav__main">Developers</a>
+          <a href="https://data.dreamneighborhood.com/docs/" class="ext nav__main" target="_blank" rel="noopener">Docs<span class="sr-only"> (opens in a new tab)</span></a>
         </nav>
 
         <div class="nav__cta">
@@ -80,7 +81,7 @@
               <a class="btn btn--ghost btn--lg" href="/pricing/">See pricing</a>
             </div>
             <p class="fair-line" style="text-align: left; margin-left: 0;">
-              <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>
+              <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/" target="_blank" rel="noopener" class="ext">Fair housing compliant by default, full data available<span class="sr-only"> (opens in a new tab)</span></a>
             </p>
           </div>
           <figure class="chat chat--hero" aria-label="Example of asking a connector about a real address">
@@ -144,10 +145,24 @@
             </li>
           </ol>
 
+        </div>
+      </section>
+
+      <section id="developers" class="dn-section dn-section--mint">
+        <div class="container">
+          <div class="dn-head" data-rise>
+            <span class="pill pill--solid">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Developers
+            </span>
+            <h2>Quickstart, on this page.</h2>
+            <p>One free key covers the connector and the REST API. Both share one monthly allowance. The full reference and the OpenAPI spec stay in the docs.</p>
+          </div>
           <div class="split" data-rise>
             <article class="panel">
-              <h3>For AI assistants</h3>
-              <p>The connector is a remote MCP server. Use an API key, or OAuth if the client supports it (scope <code class="inline">neighborhood:read</code>). The docs show this for Claude and Cursor.</p>
+              <p class="eyebrow">Connector</p>
+              <h3>Add it to an assistant</h3>
+              <p>Paste this into an assistant that supports a remote connector. The docs show Claude and Cursor. Use an API key, or OAuth when the client supports it (scope <code class="inline">neighborhood:read</code>).</p>
               <pre class="codeblock">{
   "mcpServers": {
     "dream-neighborhood": {
@@ -158,16 +173,21 @@
 }</pre>
             </article>
             <article class="panel">
-              <h3>For developers</h3>
-              <p>The REST API uses the same key and the same allowance. Base URL <code class="inline">https://data.dreamneighborhood.com/api/v1/</code>. Public docs include an OpenAPI spec.</p>
-              <p>Thirteen read-only tools look up one place, compare two to five addresses, search a metro, and find similar tracts. Each tool matches a REST route.</p>
-              <a class="btn btn--primary" href="https://data.dreamneighborhood.com/docs/">Read the docs</a>
+              <p class="eyebrow">REST API</p>
+              <h3>Call one address</h3>
+              <p>Base URL <code class="inline">https://data.dreamneighborhood.com/api/v1/</code>. A listing page calls this for the property address and renders schools, crime, and nearby places from the JSON.</p>
+              <pre class="codeblock">curl "https://data.dreamneighborhood.com/api/v1/neighborhood/?address=1600%20Pennsylvania%20Avenue%20NW%2C%20Washington%2C%20DC" \
+  -H "Authorization: Api-Key YOUR_KEY"</pre>
             </article>
           </div>
+          <p class="dev-more" data-rise>
+            <a class="btn btn--primary" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+            <a class="ext btn btn--ghost" href="https://data.dreamneighborhood.com/docs/" target="_blank" rel="noopener">Full docs<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </div>
       </section>
 
-      <section id="example" class="dn-section dn-section--mint">
+      <section id="example" class="dn-section">
         <div class="container">
           <div class="dn-head" data-rise>
             <span class="pill pill--solid">
@@ -281,7 +301,7 @@
             <article class="benefit" data-rise>
               <h3>Fair housing by default</h3>
               <p>
-                <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">Fair housing compliant by default, full data available</a>.
+                <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/" target="_blank" rel="noopener" class="ext">Fair housing compliant by default, full data available<span class="sr-only"> (opens in a new tab)</span></a>.
                 Compliant strips protected-class fields on the server. Full is the same price after you accept the agreement. This is not a legal certification.
               </p>
             </article>
@@ -362,7 +382,7 @@
             </details>
             <details class="faq__item">
               <summary>What is fair housing mode?</summary>
-              <div>Every key is Compliant unless you choose Full. Compliant strips race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Full returns those fields after you check “I will not use this data for housing decisions, steering, or screening.” Both modes cost the same. See the <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/">fair housing guide</a>. This is not a legal certification.</div>
+              <div>Every key is Compliant unless you choose Full. Compliant strips race and ethnicity, born in the US, English ability, male/female share, under-18 share, median age, and the similar-neighborhoods age group. Full returns those fields after you check “I will not use this data for housing decisions, steering, or screening.” Both modes cost the same. See the <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/" target="_blank" rel="noopener" class="ext">fair housing guide<span class="sr-only"> (opens in a new tab)</span></a>. This is not a legal certification.</div>
             </details>
             <details class="faq__item">
               <summary>Can I have both modes?</summary>
@@ -388,7 +408,7 @@
       <div class="footer__legal">
         <div class="container footer__legal-inner">
           <nav aria-label="Footer">
-            <a href="https://data.dreamneighborhood.com/docs/">Docs</a>
+            <a href="https://data.dreamneighborhood.com/docs/" target="_blank" rel="noopener" class="ext">Docs<span class="sr-only"> (opens in a new tab)</span></a>
             <a href="https://data.dreamneighborhood.com/terms/">Terms</a>
             <a href="https://data.dreamneighborhood.com/privacy/">Privacy</a>
             <a href="https://data.dreamneighborhood.com/help/">Help</a>
