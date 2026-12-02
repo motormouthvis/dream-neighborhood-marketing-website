@@ -380,177 +380,191 @@ a {
   color: var(--ink-500);
 }
 
-.gloss {
-  position: relative;
-  display: inline-block;
+/* Connector info button. One control after the product term.
+   The dialog itself is positioned by connector-info.js so it
+   stays inside the viewport, including at 390px. */
+.cinfo-term {
+  white-space: nowrap;
 }
 
-.gloss__term {
-  display: inline;
+.cinfo {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.28em;
+  vertical-align: middle;
+}
+
+.cinfo__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
   margin: 0;
   padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  cursor: help;
-  text-decoration: underline dotted var(--green-700);
-  text-underline-offset: 3px;
-  border-radius: 2px;
-}
-
-.gloss__term:hover {
+  border: 1.5px solid var(--green-700);
+  border-radius: 50%;
+  background: #ffffff;
   color: var(--green-700);
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.gloss__term:focus {
+.cinfo__btn svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.cinfo__btn::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.cinfo__btn:hover,
+.cinfo__btn:focus-visible,
+.cinfo__btn[aria-expanded="true"] {
+  background: var(--green-700);
+  color: #ffffff;
+  border-color: var(--green-700);
+}
+
+.cinfo__btn:focus {
   outline: none;
 }
 
-.gloss__term:focus-visible {
-  color: var(--green-700);
+.cinfo__btn:focus-visible {
   outline: 2px solid var(--green-700);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-.gloss__tip {
-  position: absolute;
-  z-index: 6;
+.plan--featured .cinfo__btn,
+.cta .cinfo__btn {
+  background: #ffffff;
+  color: var(--green-700);
+  border-color: #ffffff;
+}
+
+.plan--featured .cinfo__btn:hover,
+.plan--featured .cinfo__btn:focus-visible,
+.plan--featured .cinfo__btn[aria-expanded="true"],
+.cta .cinfo__btn:hover,
+.cta .cinfo__btn:focus-visible,
+.cta .cinfo__btn[aria-expanded="true"] {
+  background: var(--lime-500);
+  color: var(--green-900);
+  border-color: var(--lime-500);
+}
+
+/* The button sits after a heading, on the same line, without going inside it. */
+.cinfo--after {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.32em;
+}
+
+.cinfo-line :is(h1, h2, h3, h4, h5, h6) {
+  display: inline;
+  margin: 0;
+}
+
+.section-head > .cinfo-line {
+  margin: 20px 0 16px;
+}
+
+.stat-banner .cinfo-line {
+  margin: 0 0 24px;
+}
+
+.dev-hero .cinfo-line {
+  margin: 0 0 12px;
+}
+
+.dev-block .cinfo-line {
+  margin: 0 0 10px;
+}
+
+.explorer-card .cinfo-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.cinfo__pop {
+  position: fixed;
+  z-index: 70;
   left: 0;
-  top: calc(100% + 8px);
-  width: max-content;
-  max-width: min(17.5rem, 70vw);
-  padding: 8px 12px;
-  border: 1px solid rgba(18, 125, 107, 0.18);
-  border-radius: 10px;
+  top: 0;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(18, 125, 107, 0.22);
+  border-radius: 12px;
   background: #ffffff;
   color: var(--ink-700);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
   text-align: left;
-  text-decoration: none;
-  white-space: normal;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
+  box-shadow: var(--shadow-lg);
   visibility: hidden;
   pointer-events: none;
 }
 
-.gloss__tip::before {
-  content: "";
-  position: absolute;
-  left: 22px;
-  top: -6px;
-  border: 6px solid transparent;
-  border-bottom-color: #ffffff;
-  border-top: 0;
-}
-
-/* Keeps the pointer on the gloss while moving from the word onto the tip. */
-.gloss__tip::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12px;
-  top: -12px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .gloss:hover .gloss__tip {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-}
-
-.gloss:focus-within .gloss__tip,
-.gloss.is-open .gloss__tip {
-  opacity: 1;
+.cinfo__pop.is-open {
   visibility: visible;
   pointer-events: auto;
 }
 
-.gloss.is-dismissed .gloss__tip {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.cinfo__pop:focus {
+  outline: none;
 }
 
-@media (max-width: 700px) {
-  .hero__aside {
-    position: relative;
-  }
-
-  .hero__aside:has(.gloss.is-open),
-  .hero__aside:focus-within {
-    margin-bottom: 4.75rem;
-  }
-
-  .hero__aside:has(.gloss.is-dismissed) {
-    margin-bottom: 18px;
-  }
-
-  .gloss {
-    position: static;
-  }
-
-  .gloss__tip {
-    left: 50%;
-    bottom: auto;
-    top: calc(100% + 8px);
-    translate: -50% 0;
-    width: min(20rem, 100%);
-    max-width: 100%;
-    text-align: center;
-  }
-
-  .gloss__tip::before {
-    left: 50%;
-    translate: -50% 0;
-  }
+.cinfo__pop:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
 }
 
-/* On a wide hero the word sits inset from the left margin.
-   Show the gloss in that margin so it stays tied to "connector"
-   without covering the subheadline or the pills. */
-@media (min-width: 1280px) {
-  .gloss__tip {
-    left: auto;
-    right: calc(100% + 36px);
-    top: 50%;
-    translate: 0 -50%;
-    width: 16rem;
-    max-width: none;
-    text-align: left;
-  }
+.cinfo__title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--green-900);
+}
 
-  .gloss__tip::before {
-    left: auto;
-    right: -6px;
-    top: 50%;
-    translate: 0 -50%;
-    border: 6px solid transparent;
-    border-left-color: #ffffff;
-    border-right-width: 0;
-  }
+.cinfo__body p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-700);
+}
 
-  .gloss__tip::after {
-    left: auto;
-    right: -40px;
-    top: 0;
-    bottom: 0;
-    width: 40px;
-    height: auto;
-  }
+.cinfo__body p:last-child {
+  margin-bottom: 0;
+}
+
+.cinfo__body strong {
+  font-weight: 700;
+  color: var(--green-900);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gloss__tip {
+  .cinfo__pop {
     transition: none;
   }
 }
