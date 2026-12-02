@@ -3,13 +3,16 @@
    On a fine pointer, hovering the button opens it too. Escape and a
    click outside close it. Only one button is expanded at a time. */
 (function () {
-  var TITLE = "What's a connector?";
+  var TITLE = "What’s a connector?";
   var LEAD =
     "A connector lets AI assistants like ChatGPT, Claude, Grok, Gemini, Copilot and Cursor look up Dream Neighborhood data while you chat.";
+  var HOW = "How to use it?";
+  var HOW_LEAD = "Talk or text within your AI app";
+  var EXAMPLE = "“Ask Dream Neighborhood about the neighborhood I’m in”";
   var WHY =
-    "on their own, AI assistants don't have complete, up-to-date neighborhood data. They often guess, or rely on old or partial information from the web. Dream Neighborhood gives them current, sourced data on schools, walkability (DN Walkability), safety, nearby places and census facts for neighborhoods across the US.";
+    "on their own, AI assistants don’t have complete, up-to-date neighborhood data. They often guess, or rely on old or partial information from the web. Dream Neighborhood gives them current, sourced data on schools, walkability (DN Walkability), safety, nearby places and census facts for neighborhoods across the US.";
   var CLOSE =
-    "Add it once in your AI app's settings, and your AI can answer neighborhood questions with real data. Technically, it's a remote MCP server.";
+    "Add it once in your AI app’s settings, and your AI can answer neighborhood questions with real data. Technically, it’s a remote MCP server.";
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".cinfo__btn"));
   if (!buttons.length) return;
@@ -26,7 +29,7 @@
     pop.hidden = true;
     pop.tabIndex = -1;
 
-    var title = document.createElement("p");
+    var title = document.createElement("h2");
     title.id = "connector-info-title";
     title.className = "cinfo__title";
     title.textContent = TITLE;
@@ -38,6 +41,18 @@
     var lead = document.createElement("p");
     lead.textContent = LEAD;
 
+    var how = document.createElement("h3");
+    how.className = "cinfo__heading";
+    how.textContent = HOW;
+
+    var howLead = document.createElement("p");
+    howLead.className = "cinfo__prompt";
+    howLead.textContent = HOW_LEAD;
+
+    var example = document.createElement("blockquote");
+    example.className = "cinfo__quote";
+    example.textContent = EXAMPLE;
+
     var why = document.createElement("p");
     var whyLabel = document.createElement("strong");
     whyLabel.textContent = "Why it matters: ";
@@ -48,6 +63,9 @@
     tail.textContent = CLOSE;
 
     body.appendChild(lead);
+    body.appendChild(how);
+    body.appendChild(howLead);
+    body.appendChild(example);
     body.appendChild(why);
     body.appendChild(tail);
     pop.appendChild(title);
