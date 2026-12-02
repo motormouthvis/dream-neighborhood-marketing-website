@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Developers — Dream Neighborhood</title>
+    <meta name="description" content="The same Dream Neighborhood key works as a remote MCP connector and as a REST API." />
+    <link rel="canonical" href="https://dreamneighborhood.com/developers/" />
+    <link rel="icon" href="https://data.dreamneighborhood.com/static/images/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/nav.css" />
+    <link rel="stylesheet" href="/home.css" />
+    <script defer src="/nav.js"></script>
+  </head>
+  <body class="dn-page home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a class="nav__logo" href="/">
+          <img src="https://cdn.prod.website-files.com/68d4266c1bda64aac3888ce1/68d4278d2e08c6f1a213ea51_nav_logo.svg" alt="Dream Neighborhood" width="220" height="54" />
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="/" class="nav__main">Product</a>
+          <a href="/pricing/" class="nav__main">Pricing</a>
+          <a href="/developers/" class="nav__main" aria-current="page">Developers</a>
+          <a href="https://data.dreamneighborhood.com/docs/" class="ext nav__main" target="_blank" rel="noopener">Docs<span class="sr-only"> (opens in a new tab)</span></a>
+        </nav>
+        <div class="nav__cta">
+          <a class="nav__main" href="https://data.dreamneighborhood.com/accounts/login/">Sign in</a>
+          <a class="demo" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="dev-hero">
+        <div class="wrap">
+          <p class="eyebrow">Developers</p>
+          <h1>One key. A connector and an API.</h1>
+          <p>MCP is the open connector format assistants use. Dream Neighborhood runs a remote server at <code>https://data.dreamneighborhood.com/mcp</code>. The same key calls the REST API.</p>
+          <div class="cta-row">
+            <a class="demo" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+            <a class="demo demo--ghost" href="https://data.dreamneighborhood.com/docs/" target="_blank" rel="noopener">Read the docs<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-block">
+        <div class="wrap">
+          <h2>Where the connector works</h2>
+          <ul>
+            <li>ChatGPT accepts a custom remote MCP server through Developer mode and OAuth. Do not paste an API key into the ChatGPT portal.</li>
+            <li>Claude accepts custom connectors through Settings, Connectors, Add custom connector.</li>
+            <li>Grok accepts a custom MCP server.</li>
+            <li>Gemini accepts custom apps for personal Google accounts in the United States.</li>
+            <li>Microsoft 365 Copilot is available only after a tenant admin publishes the connector.</li>
+            <li>Cursor uses the API-key config below.</li>
+          </ul>
+          <p>OAuth scope: <code>neighborhood:read</code>. REST sends the key as <code>Authorization: Api-Key YOUR_KEY</code>.</p>
+        </div>
+      </section>
+
+      <section class="dev-block" id="config">
+        <div class="wrap">
+          <h2>Cursor config</h2>
+          <pre><code>{
+  "mcpServers": {
+    "dream-neighborhood": {
+      "url": "https://data.dreamneighborhood.com/mcp",
+      "headers": { "Authorization": "Api-Key YOUR_KEY" }
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="dev-block">
+        <div class="wrap">
+          <h2>REST</h2>
+          <p>Base URL <code>https://data.dreamneighborhood.com/api/v1/</code>. This is the Port St. Lucie listing from December 1, 2026.</p>
+          <pre><code>curl -G "https://data.dreamneighborhood.com/api/v1/neighborhood/" \
+  --data-urlencode "address=10494 SW Red Maple Way, Port St. Lucie, FL 34987" \
+  -H "Authorization: Api-Key YOUR_KEY"</code></pre>
+          <p>Compliant keys omit protected-class fields by default. Full data is the same price after a written agreement. <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/" target="_blank" rel="noopener">Fair housing guide<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        </div>
+      </section>
+
+      <section class="dev-block" id="compare">
+        <div class="wrap">
+          <h2>Vendor list prices</h2>
+          <p>Checked December 1, 2026. These products are not the same.</p>
+          <article class="vendor">
+            <h3>Dream Neighborhood</h3>
+            <p>Developer plan, then $49 for 10,000 calls. Schools, crime, places, census, housing, FEMA risk and city history. <a href="/pricing/">Plans</a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>GreatSchools</h3>
+            <p>School data only. Nearby Schools is $52.50 for 15,000 calls, then $0.003. Test Scores is $97.50 for 15,000, then $0.006. Enterprise is a sales quote. <a href="https://www.greatschools.org/api/" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>SchoolDigger</h3>
+            <p>Basic is $19.90 for 2,000 calls. Pro is $89. Enterprise is $189. <a href="https://developer.schooldigger.com/" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>ATTOM</h3>
+            <p>No public price. Sales quotes each API Report, not each call. <a href="https://cloud-help.attomdata.com/article/684-api-report" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>Precisely</h3>
+            <p>2,500 credits free for 30 days. Neighborhoods costs 6 credits. No public dollar price. <a href="https://developer.precisely.com/pricing" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>Niche</h3>
+            <p>Sales-quote pricing. <a href="https://www.niche.com/about/licensing/" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+          <article class="vendor">
+            <h3>Local Logic</h3>
+            <p>APIs from $1,500 a month. Neighborhood SDKs from $500. Local SDKs from $250. Reports are a sales quote. Call volume is not published. <a href="https://locallogic.co/pricing/" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="close-band">
+        <div class="wrap">
+          <h2>Get a free key.</h2>
+          <a class="demo" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer footer--simple">
+      <div class="footer__legal">
+        <div class="container footer__legal-inner">
+          <nav aria-label="Footer">
+            <a href="/developers/">Developers</a>
+            <a href="https://data.dreamneighborhood.com/docs/" target="_blank" rel="noopener" class="ext">Docs<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://data.dreamneighborhood.com/terms/">Terms</a>
+            <a href="https://data.dreamneighborhood.com/privacy/">Privacy</a>
+            <a href="https://data.dreamneighborhood.com/help/">Help</a>
+            <a href="mailto:support@motormouth.io">support@motormouth.io</a>
+          </nav>
+          <span>&copy; 2026 MotorMouth Corp.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
