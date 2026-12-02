@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/nav.css" />
     <script defer src="/nav.js"></script>
     <script defer src="/calendly-gate.js"></script>
+    <script defer src="/connector-info.js"></script>
   </head>
   <body>
     <!-- ============== NAVIGATION ============== -->
@@ -76,7 +77,7 @@
           </p>
 
           <p class="hero__aside">
-            A <span class="gloss"><button type="button" class="gloss__term" aria-describedby="connector-gloss">connector</button><span id="connector-gloss" class="gloss__tip" role="tooltip">A connector lets ChatGPT or Claude look up our data while you chat.</span></span> for your AI plus a REST API for your website, both with the same neighborhood data.
+            A <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> for your AI plus a REST API for your website, both with the same neighborhood data.
           </p>
 
           <ul class="hero__bullets">
@@ -103,7 +104,7 @@
         </span>
         <div class="stat-banner__num">1</div>
         <h2 class="stat-banner__title">
-          key for the connector
+          key for the <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span>
           <span class="accent">and the API.</span>
         </h2>
         <p class="stat-banner__body stat-banner__body--alert">
@@ -145,7 +146,7 @@
             TWO WAYS IN, ONE KEY
           </span>
           <h2 class="section-title">
-            Connector for your agents. <span class="accent">API for your website.</span>
+            <span class="cinfo-term">Connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> for your agents. <span class="accent">API for your website.</span>
           </h2>
           <p class="section-lead">
             Same key. Same monthly allowance. Same facts.
@@ -155,7 +156,7 @@
         <div class="explorer-grid">
           <article class="explorer-card explorer-card--free">
             <span class="pill pill--light">For your agents</span>
-            <h3>Connector</h3>
+            <h3><span class="cinfo-term">Connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span></h3>
             <p class="explorer-card__price">Included with your key</p>
             <p>
               Remote MCP server at data.dreamneighborhood.com/mcp.
@@ -172,7 +173,7 @@
             <p>
               GET /api/v1/neighborhood/ on data.dreamneighborhood.com.
               Send the header Authorization: Api-Key YOUR_KEY.
-              The connector and the API share one allowance.
+              The <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and the API share one allowance.
             </p>
             <a class="btn btn--primary" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
           </article>
@@ -193,7 +194,7 @@
             <span class="accent">Then ask.</span>
           </h2>
           <p class="section-lead">
-            A key opens the connector and the REST API. Book a 15-minute demo, or start with the free key.
+            A key opens the <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and the REST API. Book a 15-minute demo, or start with the free key.
           </p>
         </div>
 
@@ -289,7 +290,7 @@
             <span class="accent">Starter is $49 a month.</span>
           </h2>
           <p class="section-lead">
-            Starter is 10,000 calls a month. The connector
+            Starter is 10,000 calls a month. The <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span>
             and the REST API share one allowance. <a href="/pricing/">All plans</a>.
           </p>
         </div>
@@ -301,7 +302,7 @@
               <strong>$0</strong>
             </div>
             <p class="plan__annual">1,000 calls / month</p>
-            <p class="plan__sub">Try the connector and the API.</p>
+            <p class="plan__sub">Try the <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and the API.</p>
             <ul class="plan__features">
               <li>MCP server and REST API</li>
               <li>Compliant keys by default</li>
@@ -339,7 +340,7 @@
               <li>Shared monthly allowance</li>
               <li>Compliant keys by default</li>
               <li>Email support</li>
-              <li>Same key for connector and API</li>
+              <li><span>Same key for <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and API</span></li>
             </ul>
             <a class="btn btn--lime" href="/pricing/">See pricing</a>
           </div>
@@ -406,7 +407,7 @@
               </svg>
             </div>
             <h3>One key</h3>
-            <p>The connector and the REST API use the same key and the same monthly allowance.</p>
+            <p>The <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and the REST API use the same key and the same monthly allowance.</p>
           </article>
 
           <article class="insight-card">
@@ -459,7 +460,7 @@
             QUESTIONS
           </span>
           <h2 class="section-title">
-            Connector or API. <span class="accent">Your call.</span>
+            <span class="cinfo-term">Connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> or API. <span class="accent">Your call.</span>
           </h2>
           <p class="section-lead">
             Agents can ask in an assistant. A website calls the same facts from the REST API.
@@ -471,7 +472,7 @@
             <summary>Which assistants can connect?</summary>
             <div>
               <strong>ChatGPT</strong> accepts a custom remote MCP server with OAuth. Do not paste an API key into the ChatGPT portal.
-              <strong>Claude</strong> accepts a custom connector. <strong>Grok</strong> accepts a custom MCP server.
+              <strong>Claude</strong> accepts a custom <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span>. <strong>Grok</strong> accepts a custom MCP server.
               <strong>Gemini</strong> accepts custom apps for personal Google accounts in the United States.
               <strong>Microsoft 365 Copilot</strong> is available after a tenant admin publishes the connector.
               <strong>Cursor</strong> uses an API-key config. The server is data.dreamneighborhood.com/mcp.
@@ -596,7 +597,7 @@
           <span class="accent-lime">or get a free key.</span>
         </h2>
         <p class="cta__lead">
-          See the connector and the API on a real address.
+          See the <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and the API on a real address.
           Tell us a bit about your team, then pick a time.
         </p>
         
@@ -679,7 +680,7 @@
             width="200"
             height="48"
           />
-          <p>Neighborhood data for real estate. A connector and a REST API.</p>
+          <p>Neighborhood data for real estate. A <span class="cinfo-term">connector<span class="cinfo"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></span> and a REST API.</p>
         </div>
 
         <div class="footer__cols">
@@ -912,55 +913,6 @@
           // Duplicate the set so the vertical scroll loops seamlessly.
           col.innerHTML = buckets[i] + buckets[i];
         });
-      })();
-    </script>
-    <script>
-      (function () {
-        var gloss = document.querySelector(".hero .gloss");
-        if (!gloss) return;
-        var term = gloss.querySelector(".gloss__term");
-        if (!term) return;
-
-        function dismiss() {
-          gloss.classList.add("is-dismissed");
-          gloss.classList.remove("is-open");
-          if (document.activeElement === term) term.blur();
-        }
-
-        function releaseDismiss() {
-          if (gloss.matches(":hover") || gloss.contains(document.activeElement)) return;
-          gloss.classList.remove("is-dismissed");
-        }
-
-        document.addEventListener("keydown", function (event) {
-          if (event.key !== "Escape") return;
-          var active = gloss.matches(":hover") || document.activeElement === term || gloss.classList.contains("is-open");
-          if (!active) return;
-          event.preventDefault();
-          dismiss();
-        });
-
-        gloss.addEventListener("mouseleave", releaseDismiss);
-        term.addEventListener("blur", function () {
-          window.setTimeout(releaseDismiss, 0);
-        });
-
-        if (window.matchMedia("(pointer: coarse)").matches) {
-          term.addEventListener("click", function () {
-            if (gloss.classList.contains("is-open")) {
-              dismiss();
-              return;
-            }
-            gloss.classList.remove("is-dismissed");
-            gloss.classList.add("is-open");
-          });
-
-          document.addEventListener("pointerdown", function (event) {
-            if (gloss.contains(event.target)) return;
-            gloss.classList.remove("is-open");
-            if (document.activeElement === term) term.blur();
-          });
-        }
       })();
     </script>
   </body>
