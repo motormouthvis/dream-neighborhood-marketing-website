@@ -75,6 +75,10 @@
             Keep your website and your agents 100% fair housing compliant, while still giving your clients the answers they need.
           </p>
 
+          <p class="hero__aside">
+            A <span class="gloss"><button type="button" class="gloss__term" aria-describedby="connector-gloss">connector</button><span id="connector-gloss" class="gloss__tip" role="tooltip">A connector lets ChatGPT or Claude look up our data while you chat.</span></span> for your AI plus a REST API for your website, both with the same neighborhood data.
+          </p>
+
           <ul class="hero__bullets">
             <li>AI connector and REST API</li>
             <li>One key, one monthly allowance</li>
@@ -908,6 +912,55 @@
           // Duplicate the set so the vertical scroll loops seamlessly.
           col.innerHTML = buckets[i] + buckets[i];
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var gloss = document.querySelector(".hero .gloss");
+        if (!gloss) return;
+        var term = gloss.querySelector(".gloss__term");
+        if (!term) return;
+
+        function dismiss() {
+          gloss.classList.add("is-dismissed");
+          gloss.classList.remove("is-open");
+          if (document.activeElement === term) term.blur();
+        }
+
+        function releaseDismiss() {
+          if (gloss.matches(":hover") || gloss.contains(document.activeElement)) return;
+          gloss.classList.remove("is-dismissed");
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") return;
+          var active = gloss.matches(":hover") || document.activeElement === term || gloss.classList.contains("is-open");
+          if (!active) return;
+          event.preventDefault();
+          dismiss();
+        });
+
+        gloss.addEventListener("mouseleave", releaseDismiss);
+        term.addEventListener("blur", function () {
+          window.setTimeout(releaseDismiss, 0);
+        });
+
+        if (window.matchMedia("(pointer: coarse)").matches) {
+          term.addEventListener("click", function () {
+            if (gloss.classList.contains("is-open")) {
+              dismiss();
+              return;
+            }
+            gloss.classList.remove("is-dismissed");
+            gloss.classList.add("is-open");
+          });
+
+          document.addEventListener("pointerdown", function (event) {
+            if (gloss.contains(event.target)) return;
+            gloss.classList.remove("is-open");
+            if (document.activeElement === term) term.blur();
+          });
+        }
       })();
     </script>
   </body>
