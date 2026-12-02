@@ -463,19 +463,55 @@ a {
   border-color: var(--lime-500);
 }
 
+/* The button sits after a heading, on the same line, without going inside it. */
+.cinfo--after {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.32em;
+}
+
+.cinfo-line :is(h1, h2, h3, h4, h5, h6) {
+  display: inline;
+  margin: 0;
+}
+
+.section-head > .cinfo-line {
+  margin: 20px 0 16px;
+}
+
+.stat-banner .cinfo-line {
+  margin: 0 0 24px;
+}
+
+.dev-hero .cinfo-line {
+  margin: 0 0 12px;
+}
+
+.dev-block .cinfo-line {
+  margin: 0 0 10px;
+}
+
+.explorer-card .cinfo-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
 .cinfo__pop {
   position: fixed;
   z-index: 70;
   left: 0;
   top: 0;
   box-sizing: border-box;
-  width: min(336px, calc(100vw - 24px));
+  width: min(400px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
   margin: 0;
-  padding: 12px 14px;
+  padding: 14px 16px;
   overflow: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid rgba(18, 125, 107, 0.22);
   border-radius: 12px;
   background: #ffffff;
@@ -500,23 +536,31 @@ a {
   outline-offset: 2px;
 }
 
-.cinfo__title,
-.cinfo__body {
-  margin: 0;
+.cinfo__title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--green-900);
+}
+
+.cinfo__body p {
+  margin: 0 0 10px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0;
+  color: var(--ink-700);
 }
 
-.cinfo__title {
-  margin-bottom: 6px;
+.cinfo__body p:last-child {
+  margin-bottom: 0;
+}
+
+.cinfo__body strong {
   font-weight: 700;
   color: var(--green-900);
-}
-
-.cinfo__body {
-  color: var(--ink-700);
 }
 
 @media (prefers-reduced-motion: reduce) {

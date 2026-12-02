@@ -4,8 +4,12 @@
    click outside close it. Only one button is expanded at a time. */
 (function () {
   var TITLE = "What's a connector?";
-  var BODY =
-    "A connector lets AI assistants like ChatGPT, Claude, Grok, Gemini, Copilot and Cursor look up Dream Neighborhood data while you chat. Add it once in your AI app's settings, and your AI can answer neighborhood questions with real data. Technically, it's a remote MCP server.";
+  var LEAD =
+    "A connector lets AI assistants like ChatGPT, Claude, Grok, Gemini, Copilot and Cursor look up Dream Neighborhood data while you chat.";
+  var WHY =
+    "on their own, AI assistants don't have complete, up-to-date neighborhood data. They often guess, or rely on old or partial information from the web. Dream Neighborhood gives them current, sourced data on schools, walkability (DN Walkability), safety, nearby places and census facts for neighborhoods across the US.";
+  var CLOSE =
+    "Add it once in your AI app's settings, and your AI can answer neighborhood questions with real data. Technically, it's a remote MCP server.";
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".cinfo__btn"));
   if (!buttons.length) return;
@@ -27,11 +31,25 @@
     title.className = "cinfo__title";
     title.textContent = TITLE;
 
-    var body = document.createElement("p");
+    var body = document.createElement("div");
     body.id = "connector-info-body";
     body.className = "cinfo__body";
-    body.textContent = BODY;
 
+    var lead = document.createElement("p");
+    lead.textContent = LEAD;
+
+    var why = document.createElement("p");
+    var whyLabel = document.createElement("strong");
+    whyLabel.textContent = "Why it matters: ";
+    why.appendChild(whyLabel);
+    why.appendChild(document.createTextNode(WHY));
+
+    var tail = document.createElement("p");
+    tail.textContent = CLOSE;
+
+    body.appendChild(lead);
+    body.appendChild(why);
+    body.appendChild(tail);
     pop.appendChild(title);
     pop.appendChild(body);
     document.body.appendChild(pop);
@@ -51,7 +69,7 @@
     var gap = 8;
     var vw = document.documentElement.clientWidth || window.innerWidth;
     var vh = window.innerHeight;
-    var width = Math.min(336, Math.max(0, vw - margin * 2));
+    var width = Math.min(400, Math.max(0, vw - margin * 2));
     pop.style.width = width + "px";
     pop.style.maxHeight = Math.max(80, vh - margin * 2) + "px";
 
@@ -74,11 +92,14 @@
     pop.style.top = Math.round(top) + "px";
   }
 
-  function close() {
+  function hidePop(suppressBtn) {
     if (closeTimer) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
     }
+    // Hide can reveal the button under the pointer and fire mouseenter.
+    // Suppress that reopen before the popup leaves the screen.
+    if (suppressBtn && finePointer) suppressed = suppressBtn;
     buttons.forEach(function (btn) {
       expanded(btn, false);
     });
@@ -110,7 +131,7 @@
       if (pinned) return;
       if (current !== btn) return;
       if (pop.matches(":hover") || btn.matches(":hover")) return;
-      close();
+      hidePop();
     }, 140);
   }
 
@@ -123,8 +144,7 @@
       // Hover may already be showing this popup. A click still means
       // "open", so the first click pins it. The next click closes it.
       if (current === btn && pinned) {
-        close();
-        if (finePointer) suppressed = btn;
+        hidePop(btn);
         return;
       }
       open(btn, true);
@@ -165,7 +185,7 @@
     if (event.key !== "Escape" || !current) return;
     var btn = current;
     event.preventDefault();
-    close();
+    hidePop(btn);
     btn.focus({ preventScroll: true });
   });
 
@@ -174,14 +194,14 @@
     var target = event.target;
     if (pop.contains(target)) return;
     if (target.closest && target.closest(".cinfo__btn")) return;
-    close();
+    hidePop();
   });
 
   document.addEventListener("focusin", function (event) {
     if (!pinned || !current) return;
     var target = event.target;
     if (target === current || target === pop || pop.contains(target)) return;
-    close();
+    hidePop();
   });
 
   function reposition() {
@@ -189,7 +209,7 @@
     var rect = current.getBoundingClientRect();
     var vw = document.documentElement.clientWidth || window.innerWidth;
     if (rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > vw) {
-      close();
+      hidePop();
       return;
     }
     place(current);
