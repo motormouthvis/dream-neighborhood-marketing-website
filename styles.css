@@ -370,6 +370,191 @@ a {
   font-weight: 500;
 }
 
+/* Secondary line under the hero subheadline */
+.hero__aside {
+  margin: 0 auto 18px;
+  max-width: 40rem;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-500);
+}
+
+.gloss {
+  position: relative;
+  display: inline-block;
+}
+
+.gloss__term {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--green-700);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+
+.gloss__term:hover {
+  color: var(--green-700);
+}
+
+.gloss__term:focus {
+  outline: none;
+}
+
+.gloss__term:focus-visible {
+  color: var(--green-700);
+  outline: 2px solid var(--green-700);
+  outline-offset: 3px;
+}
+
+.gloss__tip {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: calc(100% + 8px);
+  width: max-content;
+  max-width: min(17.5rem, 70vw);
+  padding: 8px 12px;
+  border: 1px solid rgba(18, 125, 107, 0.18);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink-700);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gloss__tip::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: -6px;
+  border: 6px solid transparent;
+  border-bottom-color: #ffffff;
+  border-top: 0;
+}
+
+/* Keeps the pointer on the gloss while moving from the word onto the tip. */
+.gloss__tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  top: -12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gloss:hover .gloss__tip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.gloss:focus-within .gloss__tip,
+.gloss.is-open .gloss__tip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gloss.is-dismissed .gloss__tip {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .hero__aside {
+    position: relative;
+  }
+
+  .hero__aside:has(.gloss.is-open),
+  .hero__aside:focus-within {
+    margin-bottom: 4.75rem;
+  }
+
+  .hero__aside:has(.gloss.is-dismissed) {
+    margin-bottom: 18px;
+  }
+
+  .gloss {
+    position: static;
+  }
+
+  .gloss__tip {
+    left: 50%;
+    bottom: auto;
+    top: calc(100% + 8px);
+    translate: -50% 0;
+    width: min(20rem, 100%);
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .gloss__tip::before {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* On a wide hero the word sits inset from the left margin.
+   Show the gloss in that margin so it stays tied to "connector"
+   without covering the subheadline or the pills. */
+@media (min-width: 1280px) {
+  .gloss__tip {
+    left: auto;
+    right: calc(100% + 36px);
+    top: 50%;
+    translate: 0 -50%;
+    width: 16rem;
+    max-width: none;
+    text-align: left;
+  }
+
+  .gloss__tip::before {
+    left: auto;
+    right: -6px;
+    top: 50%;
+    translate: 0 -50%;
+    border: 6px solid transparent;
+    border-left-color: #ffffff;
+    border-right-width: 0;
+  }
+
+  .gloss__tip::after {
+    left: auto;
+    right: -40px;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gloss__tip {
+    transition: none;
+  }
+}
+
 .hero__body {
   font-size: 17px;
   color: var(--ink-400);
