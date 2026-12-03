@@ -799,7 +799,7 @@ a {
   }
 }
 
-/* Partner card (RealtyCandy showcase) */
+/* Partner / platform showcase card */
 .partner-card {
   background: #ffffff;
   border-radius: var(--radius-lg);
@@ -3681,7 +3681,7 @@ a.calendly-gate.calendly-gate--locked {
   background: #ffffff;
 }
 
-/* Featured partner / case study block */
+/* Case study / showcase block */
 .case-study {
   display: grid;
   grid-template-columns: 1.6fr 1fr;

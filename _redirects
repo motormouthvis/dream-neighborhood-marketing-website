@@ -7,3 +7,12 @@
 # Combined legal pages (pretty URLs: terms.html → /terms, privacy.html → /privacy)
 /terms-of-service    /terms      301
 /privacy-policy      /privacy    301
+
+# Retired partner/widget marketing pages. The "!" forces the
+# redirect even if a matching file is later added back.
+/partners.html    /platforms/    301!
+/partners         /platforms/    301!
+/partners-faq.html    /platforms/    301!
+/partners-faq         /platforms/    301!
+/blog/realty-candy-partnership.html    /blog/    301!
+/blog/realty-candy-partnership         /blog/    301!
