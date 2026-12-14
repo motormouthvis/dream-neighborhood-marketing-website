@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Install Dream Neighborhood as a Connector — Dream Neighborhood</title>
+    <meta name="description" content="Step-by-step setup for Dream Neighborhood in ChatGPT, Claude, Grok, Gemini, Perplexity, Microsoft Copilot, Cursor and the OpenAI API." />
+    <link rel="canonical" href="https://dreamneighborhood.com/connectors/" />
+    <link rel="icon" href="https://data.dreamneighborhood.com/static/images/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/nav.css" />
+    <link rel="stylesheet" href="/home.css" />
+    <script defer src="/nav.js"></script>
+    <script defer src="/connector-info.js"></script>
+    <link rel="stylesheet" href="/connectors/connectors.css" />
+    <script defer src="/connectors/connectors.js"></script>
+  </head>
+  <body class="dn-page home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a class="nav__logo" href="/">
+          <img src="https://cdn.prod.website-files.com/68d4266c1bda64aac3888ce1/68d4278d2e08c6f1a213ea51_nav_logo.svg" alt="Dream Neighborhood" width="220" height="54" />
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="/" class="nav__main">Product</a>
+          <a href="/pricing/" class="nav__main">Pricing</a>
+          <a href="/developers/" class="nav__main" aria-current="page">Developers</a>
+          <a href="/platforms/" class="nav__main">Platforms</a>
+          <a href="https://data.dreamneighborhood.com/docs/" class="ext nav__main" target="_blank" rel="noopener">Docs<span class="sr-only"> (opens in a new tab)</span></a>
+        </nav>
+        <div class="nav__cta">
+          <a class="nav__main" href="https://data.dreamneighborhood.com/accounts/login/">Sign in</a>
+          <a class="demo" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="dev-hero">
+        <div class="wrap">
+          <p class="eyebrow">Connectors</p>
+          <div class="cinfo-line"><h1>Install Dream Neighborhood as a Connector</h1><span class="cinfo cinfo--after"><button type="button" class="cinfo__btn" aria-label="What is a connector?" aria-expanded="false" aria-haspopup="dialog" aria-controls="connector-info-pop" aria-describedby="connector-info-body"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="4.75" r="1.05" fill="currentColor"></circle><path d="M8 7.3v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></span></div>
+          <p>Dream Neighborhood™ gives your AI app current, sourced neighborhood facts: schools, walkability, nearby places, census data and more. Add it once in your AI app’s settings, then ask about any US address.</p>
+          <p class="cn-try">Try: <em>“What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</em></p>
+        </div>
+      </section>
+
+      <section class="dev-block cn-start">
+        <div class="wrap">
+          <h2>What you need</h2>
+          <ul>
+            <li>A free Dream Neighborhood account. <a href="https://data.dreamneighborhood.com/accounts/signup/">Sign up</a>. Most AI apps below sign you in with it. Cursor and the OpenAI API use a key instead; you create keys at <code>data.dreamneighborhood.com/users/api-keys/</code> after you sign in.</li>
+            <li>An AI app that supports custom remote connectors. Plan limits are noted under each app.</li>
+            <li>This address. It’s the same for every app:</li>
+          </ul>
+          <div class="cn-urlbox">
+            <div class="cn-url" id="cn-url">https://data.dreamneighborhood.com/mcp</div>
+            <button type="button" class="cn-copy" data-copy="https://data.dreamneighborhood.com/mcp">Copy</button>
+          </div>
+          <p class="cn-note">Sign-in scope: <code>neighborhood:read</code>. The server has 13 read-only tools; it can’t change anything. For clients that accept headers, send <code>Authorization: Api-Key YOUR_KEY</code>. Never paste a key into an app that offers sign-in instead.</p>
+        </div>
+      </section>
+
+      <section class="dev-block cn-steps" id="steps">
+        <div class="wrap">
+          <h2>Easy steps</h2>
+          <div class="cn-chips" role="tablist" aria-label="Choose your AI app">
+          <a href="#grok" class="cn-chip on" style="--c:#1f2937" data-app="grok" role="tab" aria-selected="true">Grok</a>
+          <a href="#gemini" class="cn-chip" style="--c:#4a6cf7" data-app="gemini" role="tab" aria-selected="false">Gemini</a>
+          <a href="#chatgpt" class="cn-chip" style="--c:#10a37f" data-app="chatgpt" role="tab" aria-selected="false">ChatGPT</a>
+          <a href="#claude" class="cn-chip" style="--c:#d97757" data-app="claude" role="tab" aria-selected="false">Claude</a>
+          <a href="#perplexity" class="cn-chip" style="--c:#1fb8cd" data-app="perplexity" role="tab" aria-selected="false">Perplexity</a>
+          <a href="#copilot" class="cn-chip" style="--c:#5b5fc7" data-app="copilot" role="tab" aria-selected="false">Microsoft Copilot</a>
+          <a href="#cursor" class="cn-chip" style="--c:#111827" data-app="cursor" role="tab" aria-selected="false">Cursor</a>
+          <a href="#openai-api" class="cn-chip" style="--c:#0f766e" data-app="openai-api" role="tab" aria-selected="false">OpenAI API</a>
+          <a href="#other" class="cn-chip" style="--c:#6b7280" data-app="other" role="tab" aria-selected="false">Other apps</a>
+          </div>
+          <div class="cn-panels">
+        <section class="cn-panel" id="grok" data-app="grok" aria-labelledby="h-grok">
+          <div class="cn-panel__top"><h3 id="h-grok">Grok (grok.com)</h3><span class="cn-badge">Custom connectors are available to all Grok users</span></div>
+          <p class="cn-note">Grok lists custom MCP connectors for all users. On Grok Business or Enterprise, a team admin must provision a connector first.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">Open <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors<span class="sr-only"> (opens in a new tab)</span></a> on a computer.</span></li>
+<li><span class="n">2</span><span class="t">Click <b>New Connector</b>, then <b>Custom</b>.</span></li>
+<li><span class="n">3</span><span class="t">Enter the server URL <code>https://data.dreamneighborhood.com/mcp</code> and give it a name such as “Dream Neighborhood”.</span></li>
+<li><span class="n">4</span><span class="t">Finish any sign-in Grok asks for. If a Dream Neighborhood window opens, sign in with your free account and click <b>Allow</b>.</span></li>
+<li><span class="n">5</span><span class="t">Start a chat and ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> Grok finds the Dream Neighborhood tools and uses them when your question is about a place.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">On Grok Business or Enterprise, ask your team admin to provision the connector first. The server must be public on the internet, and this one is.</div></details>
+          <p class="cn-aside">Source: <a href="https://docs.grok.com/grok/connectors" target="_blank" rel="noopener">Official Grok connectors guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="gemini" data-app="gemini" aria-labelledby="h-gemini">
+          <div class="cn-panel__top"><h3 id="h-gemini">Gemini (gemini.google.com)</h3><span class="cn-badge">US, personal Google account, 18 or over</span></div>
+          <p class="cn-note">Google says custom apps need a US location, age 18 or over, a personal Google Account (not work or school), and History turned on. English only.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">On a computer, go to <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
+<li><span class="n">2</span><span class="t">At the bottom, click <b>Settings</b>, then <b>Connected Apps</b>. If you don’t see Connected Apps, open <b>Personal Intelligence</b> first.</span></li>
+<li><span class="n">3</span><span class="t">Under <b>Custom apps</b>, find <b>Add a custom app link</b> (or click <b>Add a custom app</b>) and enter <code>https://data.dreamneighborhood.com/mcp</code>.</span></li>
+<li><span class="n">4</span><span class="t">Click <b>Next</b> and follow the on-screen steps. Sign in to Dream Neighborhood and click <b>Allow</b>. You don’t need the Advanced features credentials; the server registers clients automatically.</span></li>
+<li><span class="n">5</span><span class="t">In a chat, type <b>@</b>, pick the Dream Neighborhood app, then ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> A Dream Neighborhood sign-in page opens once. After that the app appears when you type @. You add it on the web; it then also works in the Gemini mobile app.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Custom apps are unavailable if History is off. Work or school Google Accounts can’t add them yet. Gemini asks you to confirm any action that writes data (Dream Neighborhood tools only read).</div></details>
+          <p class="cn-aside">Source: <a href="https://support.google.com/gemini/answer/17209137?hl=en" target="_blank" rel="noopener">Official Gemini custom apps guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="chatgpt" data-app="chatgpt" aria-labelledby="h-chatgpt">
+          <div class="cn-panel__top"><h3 id="h-chatgpt">ChatGPT (chatgpt.com)</h3><span class="cn-badge">Business and Enterprise/Edu plans, on the web</span></div>
+          <p class="cn-note">OpenAI’s help article lists custom MCP servers for ChatGPT Business and Enterprise/Edu on the web. It does not list Free, Plus or Pro. On Business, only workspace admins and owners can add one.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">On a computer, open <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com<span class="sr-only"> (opens in a new tab)</span></a> and go to <b>Plugins</b>.</span></li>
+<li><span class="n">2</span><span class="t">Click the <b>+</b> button, then <b>Add custom MCP server</b>.</span></li>
+<li><span class="n">3</span><span class="t">Enter a name (for example “Dream Neighborhood”) and, under <b>Connection</b>, the URL <code>https://data.dreamneighborhood.com/mcp</code>.</span></li>
+<li><span class="n">4</span><span class="t">For authentication choose <b>OAuth</b>. <b>Do not paste an API key into ChatGPT.</b></span></li>
+<li><span class="n">5</span><span class="t">Read the risk warning, tick <b>I understand and want to continue</b>, then click <b>Create as a plugin</b>. ChatGPT sends you to sign in to Dream Neighborhood; click <b>Allow</b>.</span></li>
+<li><span class="n">6</span><span class="t">Review the tools ChatGPT discovered and install the plugin. In a new chat type <b>@</b>, select it, and ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> ChatGPT lists the discovered tools. It may ask you to confirm before it calls one. Custom MCP servers are web only; they can’t be added on mobile.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">If you don’t see <b>Add custom MCP server</b>, your plan or workspace role probably doesn’t allow it. Ask a workspace admin or owner. OpenAI’s article also says you no longer need to turn on Developer Mode first.</div></details>
+          <p class="cn-aside">Source: <a href="https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt-beta" target="_blank" rel="noopener">Official ChatGPT custom MCP guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="claude" data-app="claude" aria-labelledby="h-claude">
+          <div class="cn-panel__top"><h3 id="h-claude">Claude (claude.ai and Claude Desktop)</h3><span class="cn-badge">Free (one custom connector), Pro, Max, Team, Enterprise</span></div>
+          <p class="cn-note">Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free is limited to one. On Team and Enterprise an Owner adds the connector first, then each member connects.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Customize › Connectors<span class="sr-only"> (opens in a new tab)</span></a> on the web or in Claude Desktop.</span></li>
+<li><span class="n">2</span><span class="t">Click <b>+ Add</b>, then <b>Add custom connector</b>.</span></li>
+<li><span class="n">3</span><span class="t">Enter <code>https://data.dreamneighborhood.com/mcp</code> and click <b>Continue</b>.</span></li>
+<li><span class="n">4</span><span class="t">Check the name Claude fills in. Under <b>Sign-in method</b> choose <b>OAuth</b>. For how Claude identifies itself, pick <b>Claude’s OAuth client (CIMD)</b> or <b>Automatic registration (DCR)</b>. Dream Neighborhood supports both.</span></li>
+<li><span class="n">5</span><span class="t">Click <b>Add</b>, then <b>Connect</b> and sign in to Dream Neighborhood.</span></li>
+<li><span class="n">6</span><span class="t">In a chat, click <b>+</b> at the lower left, open <b>Connectors</b>, turn Dream Neighborhood on, and ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> A Dream Neighborhood sign-in window opens once. The connector then shows up with an on/off toggle in each conversation.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Team or Enterprise member? An Owner adds it first under <b>Organization settings › Connectors</b>; you then go to Customize › Connectors and click Connect. If you’d rather use a key than sign in, Claude’s <b>API key</b> sign-in method lets you choose <b>Authorization (no prefix)</b> and paste <code>Api-Key YOUR_KEY</code>. To change a connector, remove it and add it again.</div></details>
+          <p class="cn-aside">Source: <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Official Claude custom connectors guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="perplexity" data-app="perplexity" aria-labelledby="h-perplexity">
+          <div class="cn-panel__top"><h3 id="h-perplexity">Perplexity</h3><span class="cn-badge">Pro, Max and Enterprise plans</span></div>
+          <p class="cn-note">Custom remote connectors are on Perplexity Pro, Max and Enterprise. On Enterprise, an admin must turn on “Allow members to add custom connectors” first. Free plans aren’t listed.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">Open <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity<span class="sr-only"> (opens in a new tab)</span></a> on a computer and click <b>Plugins</b> in the sidebar.</span></li>
+<li><span class="n">2</span><span class="t">Choose <b>Add custom</b>, then <b>Connector</b>, then <b>Add MCP connector (Remote)</b>.</span></li>
+<li><span class="n">3</span><span class="t">Enter a name and the URL <code>https://data.dreamneighborhood.com/mcp</code>.</span></li>
+<li><span class="n">4</span><span class="t">Sign in to Dream Neighborhood and click <b>Allow</b> when Perplexity opens the sign-in window.</span></li>
+<li><span class="n">5</span><span class="t">Start a new search with the connector turned on and ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> A Dream Neighborhood sign-in window opens once, then the connector appears under your plugins.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">If you can’t find Add custom, check your plan (Pro, Max or Enterprise). On Enterprise ask your admin about the member setting above.</div></details>
+          <p class="cn-aside">Source: <a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors" target="_blank" rel="noopener">Official Perplexity connector guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="copilot" data-app="copilot" aria-labelledby="h-copilot">
+          <div class="cn-panel__top"><h3 id="h-copilot">Microsoft Copilot</h3><span class="cn-badge">Work accounts only, set up by a maker or admin</span></div>
+          <p class="cn-note">The consumer Copilot app (copilot.microsoft.com and mobile) cannot add a custom MCP server today. Microsoft’s list of Copilot connectors for personal accounts is fixed: OneDrive, Outlook.com, Google Drive, and Gmail, Calendar and Contacts.</p>
+          <ol class="cn-how">
+<li class="cn-callout"><b>Personal Copilot (copilot.microsoft.com):</b> not supported. There is no place to paste a connector URL.</li>
+<li><span class="n">1</span><span class="t"><b>At work, in Copilot Studio:</b> open your agent, go to <b>Tools</b>, click <b>Add a tool</b>, then <b>New tool</b>, then <b>Model Context Protocol</b>.</span></li>
+<li><span class="n">2</span><span class="t">Enter a server name, a short description, and the server URL <code>https://data.dreamneighborhood.com/mcp</code>.</span></li>
+<li><span class="n">3</span><span class="t">For authentication choose <b>OAuth 2.0</b>, then <b>Dynamic discovery</b>, and click <b>Create</b>. Create the connection, sign in to Dream Neighborhood, and add the tool to your agent.</span></li>
+<li class="cn-callout"><b>Microsoft 365 Copilot:</b> an agent that uses a custom MCP server is built by a developer or maker, then a tenant admin reviews and publishes it in the Microsoft 365 admin center before other people can use it.</li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> Your agent lists the Dream Neighborhood tools. Other people in your organization see them only after your admin publishes the agent.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Copilot Studio also offers an <b>API key</b> option (header or query). Dream Neighborhood keys go in the <code>Authorization</code> header as <code>Api-Key YOUR_KEY</code>. We have not tested that path in Copilot Studio, so OAuth is the recommended one.</div></details>
+          <p class="cn-aside">Source: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent" target="_blank" rel="noopener">Copilot Studio: connect to an existing MCP server<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://learn.microsoft.com/en-us/plugins/build-mcp-plugins" target="_blank" rel="noopener">Microsoft 365 Copilot: MCP plugin for a declarative agent<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services" target="_blank" rel="noopener">Copilot connectors for personal accounts<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="cursor" data-app="cursor" aria-labelledby="h-cursor">
+          <div class="cn-panel__top"><h3 id="h-cursor">Cursor</h3><span class="cn-badge">Uses your free Dream Neighborhood key</span></div>
+          <p class="cn-note">Cursor reads MCP servers from an mcp.json file. This is the same config shown on the Developers page.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t"><a href="https://data.dreamneighborhood.com/accounts/signup/" target="_blank" rel="noopener">Get a free key<span class="sr-only"> (opens in a new tab)</span></a>, then create it at <code>data.dreamneighborhood.com/users/api-keys/</code> after you sign in.</span></li>
+<li><span class="n">2</span><span class="t">Create <code>~/.cursor/mcp.json</code> in your home folder (every project), or <code>.cursor/mcp.json</code> inside one project.</span></li>
+<li><span class="n">3</span><span class="t">Paste this, replacing <code>YOUR_KEY</code> with your key:</span><div class="cn-code"><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;dream-neighborhood&quot;: {
+      &quot;url&quot;: &quot;https://data.dreamneighborhood.com/mcp&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Api-Key YOUR_KEY&quot;
+      }
+    }
+  }
+}</code></pre><button type="button" class="cn-copy cn-copy--sm" data-copy="{
+  &quot;mcpServers&quot;: {
+    &quot;dream-neighborhood&quot;: {
+      &quot;url&quot;: &quot;https://data.dreamneighborhood.com/mcp&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Api-Key YOUR_KEY&quot;
+      }
+    }
+  }
+}">Copy</button></div></li>
+<li><span class="n">4</span><span class="t">Restart Cursor, open a chat in agent mode, and ask: “What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> Dream Neighborhood appears in Cursor’s MCP server list with its tools. Keep your key out of shared repos: use a project file only if it isn’t committed, or use the home-folder file.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Cursor’s MCP docs also describe values like <code>${env:NAME}</code> inside <code>headers</code>, so the key can live in an environment variable. The docs say Cursor supports OAuth sign-in for remote servers too, so you can leave out <code>headers</code> and sign in instead.</div></details>
+          <p class="cn-aside">Source: <a href="https://cursor.com/docs/mcp" target="_blank" rel="noopener">Cursor MCP docs<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="openai-api" data-app="openai-api" aria-labelledby="h-openai-api">
+          <div class="cn-panel__top"><h3 id="h-openai-api">OpenAI API (Responses API)</h3><span class="cn-badge">For developers</span></div>
+          <p class="cn-note">This is for code, not the ChatGPT app. The Responses API has a remote MCP tool. Your key goes in <code>headers</code>, and it is sent only to the MCP server, not to OpenAI.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t"><a href="https://data.dreamneighborhood.com/accounts/signup/" target="_blank" rel="noopener">Get a free Dream Neighborhood key<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
+<li><span class="n">2</span><span class="t">Add an <code>mcp</code> tool to your request with <code>server_url</code>, <code>server_label</code>, your <code>headers</code> and <code>require_approval</code>:</span><div class="cn-code"><pre><code>curl https://api.openai.com/v1/responses \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: Bearer $OPENAI_API_KEY&quot; \
+  -d '{
+    &quot;model&quot;: &quot;YOUR_MODEL&quot;,
+    &quot;tools&quot;: [{
+      &quot;type&quot;: &quot;mcp&quot;,
+      &quot;server_label&quot;: &quot;dream_neighborhood&quot;,
+      &quot;server_url&quot;: &quot;https://data.dreamneighborhood.com/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Api-Key YOUR_KEY&quot; },
+      &quot;require_approval&quot;: &quot;always&quot;
+    }],
+    &quot;input&quot;: &quot;What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?&quot;
+  }'</code></pre><button type="button" class="cn-copy cn-copy--sm" data-copy="curl https://api.openai.com/v1/responses \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: Bearer $OPENAI_API_KEY&quot; \
+  -d '{
+    &quot;model&quot;: &quot;YOUR_MODEL&quot;,
+    &quot;tools&quot;: [{
+      &quot;type&quot;: &quot;mcp&quot;,
+      &quot;server_label&quot;: &quot;dream_neighborhood&quot;,
+      &quot;server_url&quot;: &quot;https://data.dreamneighborhood.com/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Api-Key YOUR_KEY&quot; },
+      &quot;require_approval&quot;: &quot;always&quot;
+    }],
+    &quot;input&quot;: &quot;What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?&quot;
+  }'">Copy</button></div></li>
+<li><span class="n">3</span><span class="t">Keep <code>require_approval</code> on <code>"always"</code> while you test. OpenAI’s default is to ask before data goes to a remote server; you approve each call in your code.</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> The response lists the tools the server exposes, then asks for approval before each call. Replace YOUR_MODEL with a model your account can use.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Two different keys appear above. <code>OPENAI_API_KEY</code> is yours for OpenAI. <code>YOUR_KEY</code> is your Dream Neighborhood key. The <code>authorization</code> field on the tool is for an OAuth access token; keys use <code>headers</code>.</div></details>
+          <p class="cn-aside">Source: <a href="https://developers.openai.com/api/docs/guides/tools-connectors-mcp" target="_blank" rel="noopener">OpenAI remote MCP guide<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://developers.openai.com/api/reference/resources/responses/methods/create" target="_blank" rel="noopener">Responses API reference<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+        <section class="cn-panel" id="other" data-app="other" aria-labelledby="h-other">
+          <div class="cn-panel__top"><h3 id="h-other">Any other MCP app</h3><span class="cn-badge">Anything that supports remote MCP</span></div>
+          <p class="cn-note">If your AI app supports remote MCP servers over Streamable HTTP, it can use Dream Neighborhood.</p>
+          <ol class="cn-how">
+<li><span class="n">1</span><span class="t">In the app’s settings, add a <b>custom connector</b> or <b>remote MCP server</b>.</span></li>
+<li><span class="n">2</span><span class="t">Enter <code>https://data.dreamneighborhood.com/mcp</code>.</span></li>
+<li><span class="n">3</span><span class="t">If it offers <b>OAuth</b> or a sign-in, use that. The scope is <code>neighborhood:read</code>. If it only accepts headers, send <code>Authorization: Api-Key YOUR_KEY</code>.</span></li>
+          </ol>
+          <p class="cn-expect"><b>What to expect.</b> The server answers an unsigned request with a 401 that points to its sign-in details. That is expected; it means sign-in is required.</p>
+          <details class="cn-trouble"><summary>Trouble?</summary><div class="box">Opening the URL in a browser shows an error. That’s normal. Only AI apps and tools talk to it.</div></details>
+          <p class="cn-aside">Source: <a href="https://data.dreamneighborhood.com/docs/guides/mcp/" target="_blank" rel="noopener">Dream Neighborhood MCP guide<span class="sr-only"> (opens in a new tab)</span></a>. Menus checked December 14, 2026.</p>
+        </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="dev-block">
+        <div class="wrap">
+          <h2>Ask with facts, not labels</h2>
+          <p>Dream Neighborhood returns facts about a place, such as the schools nearby, walkability and distances. Ask for those facts and make your own decisions. Neutral starters:</p>
+          <ul>
+            <li>“What are the schools near 10494 SW Red Maple Way, Port St. Lucie, FL 34987?”</li>
+            <li>“What does Dream Neighborhood report for walkability and nearby places at that address?”</li>
+            <li>“List the grocery stores, parks and transit stops within a mile of that address, with distances.”</li>
+          </ul>
+          <p>Compliant keys leave out protected-class fields by default. Real estate professionals should read the <a href="https://data.dreamneighborhood.com/docs/guides/fair-housing/" target="_blank" rel="noopener">fair housing guide<span class="sr-only"> (opens in a new tab)</span></a> before sharing answers with clients. More detail on every tool is in the <a href="https://data.dreamneighborhood.com/docs/guides/mcp/" target="_blank" rel="noopener">MCP guide<span class="sr-only"> (opens in a new tab)</span></a>, and the <a href="/developers/">Developers page</a> covers the REST API.</p>
+        </div>
+      </section>
+
+      <section class="close-band">
+        <div class="wrap">
+          <h2>Get a free key.</h2>
+          <a class="demo" href="https://data.dreamneighborhood.com/accounts/signup/">Get a free key</a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer footer--simple">
+      <div class="footer__legal">
+        <div class="container footer__legal-inner">
+          <nav aria-label="Footer">
+            <a href="/developers/">Developers</a>
+            <a href="/connectors/" aria-current="page">Connectors</a>
+            <a href="/platforms/">Platforms</a>
+            <a href="https://data.dreamneighborhood.com/docs/" target="_blank" rel="noopener" class="ext">Docs<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://data.dreamneighborhood.com/terms/">Terms</a>
+            <a href="https://data.dreamneighborhood.com/privacy/">Privacy</a>
+            <a href="https://data.dreamneighborhood.com/help/">Help</a>
+            <a href="mailto:support@motormouth.io">support@motormouth.io</a>
+          </nav>
+          <span>&copy; 2026 MotorMouth Corp.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
