@@ -1,0 +1,52 @@
+/* Install Dream Neighborhood as a Connector. Layout mirrors the Settings > Connect page of My AI Workout:
+   app chips, one URL box with Copy, numbered steps, a "Trouble?" fold. */
+.cn-try{margin-top:14px !important;font-size:17px !important;color:var(--ink) !important}
+.cn-try em{font-style:normal;font-weight:700;color:var(--accent)}
+.cn-start ul{margin:0 0 14px;padding-left:20px}
+.cn-urlbox{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;max-width:760px}
+.cn-url{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:14px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.cn-copy{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.cn-copy:hover{background:var(--accent-hot)}
+.cn-copy.copied{background:#166534}
+.cn-copy--sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px;position:absolute;top:8px;right:8px}
+.cn-note{font-size:14px !important;color:var(--muted);margin:6px 0 12px !important}
+.cn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.cn-chip{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:99px;font-weight:700;font-size:15px;color:var(--muted);background:#fff;border:1px solid var(--line);text-decoration:none}
+.cn-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));margin-right:8px}
+.cn-chip:hover{color:var(--ink);border-color:var(--c,var(--accent))}
+.cn-chip.on{color:var(--ink);border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 12%,#fff);box-shadow:inset 0 0 0 1px var(--c,var(--accent))}
+.cn-chip:focus-visible{outline:3px solid var(--accent-hot);outline-offset:2px}
+.cn-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;margin:0 0 18px;max-width:860px}
+.cn-panel__top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 4px}
+.cn-panel h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.cn-badge{font-size:12px;font-weight:700;color:var(--accent);background:var(--wash);border:1px solid #f3d3bf;border-radius:99px;padding:4px 10px}
+ol.cn-how{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:12px}
+ol.cn-how li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.5;color:var(--ink)}
+ol.cn-how .n{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--accent)}
+ol.cn-how .t{flex:1 1 0;min-width:0}
+ol.cn-how li.cn-callout{display:block;background:var(--paper);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;color:var(--ink)}
+ol.cn-how li:has(> .cn-code){flex-wrap:wrap}
+ol.cn-how li:has(> .cn-code) .t{flex:1 1 calc(100% - 40px)}
+.cn-code{position:relative;flex-basis:100%;margin:8px 0 0 38px;max-width:calc(100% - 38px)}
+.cn-code pre{margin:0;padding:14px 16px;background:var(--navy);color:#f6f3ee;border-radius:12px;overflow:auto;font-size:13px;line-height:1.5}
+.cn-code pre code{color:inherit}
+.cn-expect{font-size:15px !important;margin:6px 0 4px !important;color:var(--ink) !important}
+.cn-trouble{margin:8px 0 0;font-size:14px}
+.cn-trouble summary{cursor:pointer;color:var(--muted);font-weight:700}
+.cn-trouble .box{margin-top:8px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.5}
+.cn-aside{font-size:13px !important;color:var(--muted);margin:12px 0 0 !important}
+.cn-aside a,.cn-panel a{color:var(--accent);font-weight:600}
+/* With JavaScript, show one app at a time. Without it, every app is listed in order. */
+html.js .cn-panel{display:none}
+html.js .cn-panel.on{display:block}
+@media (max-width:640px){
+  .cn-panel{padding:16px 14px 14px;border-radius:14px}
+  .cn-panel h3{font-size:19px}
+  .cn-urlbox{max-width:none}
+  .cn-copy{width:100%}
+  .cn-copy--sm{width:auto}
+  .cn-code{margin-left:0;max-width:100%}
+  .cn-chip{min-height:40px;padding:0 13px;font-size:14px}
+}
+@media (min-width:640px){.cn-urlbox{flex-direction:row}.cn-copy{flex:none;min-width:110px}.cn-url{flex:1}}
+.dev-block a:not(.demo):not(.cn-chip){color:var(--accent);font-weight:600}
